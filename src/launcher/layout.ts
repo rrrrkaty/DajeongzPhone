@@ -54,6 +54,8 @@ export function ensureAppStore(work: Work): Work {
 }
 export function defaultLayout(input: Work): DeviceLayout {
   const w = ensureAppStore(input);
+  const authoredStore = input.apps.find((a) => a.id === "appstore");
+  const forceStore = !authoredStore || authoredStore.installed;
   return {
     version: 1,
     workId: w.id,
@@ -62,7 +64,13 @@ export function defaultLayout(input: Work): DeviceLayout {
       .sort((a, b) => (a.id === "appstore" ? -1 : b.id === "appstore" ? 1 : 0))
       .map((a) =>
         a.id === "appstore"
-          ? { ...a, installed: true, visible: true, folder: "", dock: false }
+          ? {
+              ...a,
+              installed: forceStore,
+              visible: forceStore,
+              folder: "",
+              dock: false,
+            }
           : a,
       ),
     widgets: [],
@@ -90,8 +98,10 @@ export function validateLayout(raw: unknown, input: Work) {
   );
   const store = layout.apps.find((a) => a.id === "appstore");
   if (store) {
-    store.installed = true;
-    store.visible = true;
+    const authoredStore = input.apps.find((a) => a.id === "appstore");
+    const forceStore = !authoredStore || authoredStore.installed;
+    store.installed = forceStore;
+    store.visible = forceStore;
     store.folder = "";
   }
   if (w.id === "ui-test-phone-v2" && layout.previewLayoutRevision < 1) {
@@ -133,7 +143,7 @@ export function validateLayout(raw: unknown, input: Work) {
 }
 export function useDeviceLayout(authored: Work, creator = false) {
   const base = useMemo(() => ensureAppStore(authored), [authored]);
-  const key = "foundphone-layout-v1:" + base.id;
+  const key = "foundphone-layout-v1:" + base.id + ":" + base.updatedAt;
   const [stored, setStored] = useState(() => {
       try {
         const text = localStorage.getItem(key);
