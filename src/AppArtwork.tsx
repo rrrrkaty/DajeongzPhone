@@ -155,7 +155,7 @@ function DrawnArtwork({ id, date }: { id: string; date?: string }) {
       <>
         <text x="32" y="18" fill="#ee404b" textAnchor="middle" fontSize="12">
           {date
-            ? new Intl.DateTimeFormat("zh-CN", {
+            ? new Intl.DateTimeFormat("ko-KR", {
                 weekday: "long",
                 timeZone: "UTC",
               }).format(new Date(date + "T12:00:00Z"))
@@ -871,7 +871,7 @@ export function AppArtwork({
       {id === "calendar" && (
         <span className="original-calendar">
           <small>
-            {new Intl.DateTimeFormat("zh-CN", {
+            {new Intl.DateTimeFormat("ko-KR", {
               weekday: "short",
               timeZone: "UTC",
             }).format(d)}

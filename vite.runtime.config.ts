@@ -11,8 +11,8 @@ export default defineConfig(({ command }) => ({
     VitePWA({
       registerType: "autoUpdate",
       manifest: {
-        name: "捡手机",
-        short_name: "捡手机",
+        name: "주운 휴대폰",
+        short_name: "주운 휴대폰",
         display: "standalone",
         background_color: "#000000",
         theme_color: "#000000",
@@ -20,7 +20,48 @@ export default defineConfig(({ command }) => ({
       },
       workbox: {
         clientsClaim: true,
+        skipWaiting: true,
+        cleanupOutdatedCaches: true,
+        // index.html is runtime-cached below, not precached, so the
+        // default precache-bound navigation fallback must be off.
+        navigateFallback: undefined,
+        importScripts: ["sw-update-reload.js"],
         globPatterns: ["**/*.{js,css,html,svg,json,txt,png,jpg}"],
+        // The entry page and story data must not be served stale from the
+        // precache: a returning visitor would keep seeing the old desktop
+        // for a whole visit. They are runtime-cached NetworkFirst instead,
+        // so updates show immediately and offline still works after the
+        // first online visit.
+        globIgnores: [
+          "index.html",
+          "work.json",
+          "blank-work.json",
+          "test-work.json",
+        ],
+        runtimeCaching: [
+          {
+            urlPattern: /\/(?:work|blank-work|test-work)\.json(?:\?.*)?$/,
+            handler: "NetworkFirst",
+            options: {
+              cacheName: "foundphone-story-data",
+              networkTimeoutSeconds: 3,
+              fetchOptions: { cache: "no-cache" },
+              expiration: { maxEntries: 4 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+          {
+            urlPattern: /\/(?:index\.html)?(?:\?.*)?$/,
+            handler: "NetworkFirst",
+            options: {
+              cacheName: "foundphone-pages",
+              networkTimeoutSeconds: 3,
+              fetchOptions: { cache: "no-cache" },
+              expiration: { maxEntries: 4 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+        ],
         maximumFileSizeToCacheInBytes: 4000000,
       },
     }),

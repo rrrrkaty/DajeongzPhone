@@ -1,9 +1,9 @@
 {
   "scriptVersion": 1,
   "id": "found-phone",
-  "title": "捡手机",
+  "title": "주운 휴대폰",
   "description": "",
-  "revision": 3,
+  "revision": 4,
   "phone": {
     "owner": "나",
     "date": "2026-12-22",
@@ -13,14 +13,54 @@
     "wallpaper": "sage"
   },
   "installedApps": [
-    "clock",
-    "photos",
-    "notes",
-    "maps",
-    "settings",
+    {
+      "id": "clock",
+      "name": "시계",
+      "installed": true,
+      "visible": true,
+      "dock": false,
+      "folder": "",
+      "icon": ""
+    },
+    {
+      "id": "photos",
+      "name": "사진",
+      "installed": true,
+      "visible": true,
+      "dock": false,
+      "folder": "",
+      "icon": ""
+    },
+    {
+      "id": "notes",
+      "name": "메모",
+      "installed": true,
+      "visible": true,
+      "dock": false,
+      "folder": "",
+      "icon": ""
+    },
+    {
+      "id": "maps",
+      "name": "지도",
+      "installed": true,
+      "visible": true,
+      "dock": false,
+      "folder": "",
+      "icon": ""
+    },
+    {
+      "id": "settings",
+      "name": "설정",
+      "installed": true,
+      "visible": true,
+      "dock": false,
+      "folder": "",
+      "icon": ""
+    },
     {
       "id": "kakao",
-      "name": "KakaoTalk",
+      "name": "카카오톡",
       "installed": true,
       "visible": true,
       "dock": true,
@@ -29,7 +69,7 @@
     },
     {
       "id": "phone",
-      "name": "电话",
+      "name": "전화",
       "installed": true,
       "visible": true,
       "dock": true,
@@ -38,7 +78,7 @@
     },
     {
       "id": "messages",
-      "name": "信息",
+      "name": "메시지",
       "installed": true,
       "visible": true,
       "dock": true,
@@ -47,18 +87,58 @@
     },
     {
       "id": "camera",
-      "name": "相机",
+      "name": "카메라",
       "installed": true,
       "visible": true,
       "dock": true,
       "folder": "",
       "icon": ""
     },
-    "instagram",
-    "tiktok",
-    "twitter",
-    "youtube",
-    "spotify"
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "installed": true,
+      "visible": true,
+      "dock": false,
+      "folder": "",
+      "icon": ""
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "installed": true,
+      "visible": true,
+      "dock": false,
+      "folder": "",
+      "icon": ""
+    },
+    {
+      "id": "twitter",
+      "name": "X",
+      "installed": true,
+      "visible": true,
+      "dock": false,
+      "folder": "",
+      "icon": ""
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "installed": true,
+      "visible": true,
+      "dock": false,
+      "folder": "",
+      "icon": ""
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "installed": true,
+      "visible": true,
+      "dock": false,
+      "folder": "",
+      "icon": ""
+    }
   ],
   "contacts": [],
   "chats": [],

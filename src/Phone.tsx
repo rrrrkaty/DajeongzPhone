@@ -86,7 +86,7 @@ export function AppIcon({
       <span className="app-icon" style={{ background: a.color }}>
         {custom ? (
           safeMedia(custom) ? (
-            <img src={safeMedia(custom)} alt="自定义图标" />
+            <img src={safeMedia(custom)} alt="사용자 아이콘" />
           ) : (
             <span>{custom.slice(0, 2)}</span>
           )
@@ -207,13 +207,13 @@ function PhoneRuntime({
           setOwn(saved.state);
         else {
           setOwn(dispatch(work, initialRuntime(work), "start"));
-          if (saved) setLoadError("作品已更新，已开始新的进度。");
+          if (saved) setLoadError("작품이 업데이트되어 새로 시작합니다.");
         }
         setReady(true);
       })
       .catch(() => {
         setOwn(dispatch(work, initialRuntime(work), "start"));
-        setLoadError("无法读取本地存档。本次仍可游玩。");
+        setLoadError("저장 데이터를 읽을 수 없습니다.");
         setReady(true);
       });
     return () => {
@@ -224,7 +224,7 @@ function PhoneRuntime({
     if (!creator && !external && ready)
       void db.saves
         .put({ id: work.id, state: own })
-        .catch(() => setLoadError("存档失败，请检查浏览器存储权限。"));
+        .catch(() => setLoadError("저장에 실패했습니다. 브라우저 저장 권한을 확인하세요."));
   }, [own, creator, work.id, external, ready]);
   useEffect(() => {
     if (creator || !ready) return;
@@ -283,7 +283,7 @@ function PhoneRuntime({
       setPinOpen(false);
       event("password", pin);
     } else {
-      setPinError("密码不正确");
+      setPinError("암호가 올바르지 않습니다");
       setPinOpen(true);
     }
   };
@@ -309,7 +309,7 @@ function PhoneRuntime({
         (_, i) => i !== index,
       ),
     });
-  if (!ready) return <div className="phone-loading">正在恢复进度…</div>;
+  if (!ready) return <div className="phone-loading">불러오는 중…</div>;
   return (
     <div
       ref={shell}
@@ -392,7 +392,7 @@ function PhoneRuntime({
                 setPanel(panel === "notification" ? "" : "notification")
               }
               className="status-time"
-              aria-label="通知中心"
+              aria-label="알림 센터"
             >
               {displayTime}
               <StatusGlyph kind="silent" />
@@ -401,7 +401,7 @@ function PhoneRuntime({
             <button
               className="signals"
               onClick={() => setPanel(panel === "control" ? "" : "control")}
-              aria-label="控制中心"
+              aria-label="제어 센터"
             >
               <StatusGlyph kind="cellular" />
               <StatusGlyph kind="wifi" />
@@ -530,7 +530,7 @@ function PhoneRuntime({
                   ))}
               </div>
               <button className="glass-btn" onClick={() => setFolder("")}>
-                关闭文件夹
+                폴더 닫기
               </button>
             </div>
           )}
@@ -546,11 +546,11 @@ function PhoneRuntime({
               className={`system-panel ${panel === "light" ? "flash-on" : ""}`}
             >
               <button className="panel-close" onClick={() => setPanel("")}>
-                关闭 <ChevronLeft size={14} />
+                닫기 <ChevronLeft size={14} />
               </button>
               {panel === "notification" ? (
                 <>
-                  <h2>通知中心</h2>
+                  <h2>알림 센터</h2>
                   {work.phone.notifications && s.notifications.length ? (
                     <SystemNotifications
                       notices={s.notifications}
@@ -564,23 +564,23 @@ function PhoneRuntime({
                       onDismiss={dismissNotice}
                     />
                   ) : (
-                    <p>没有新通知</p>
+                    <p>새로운 알림 없음</p>
                   )}
                 </>
               ) : panel === "search" ? (
                 <>
-                  <h2>搜索 App</h2>
+                  <h2>앱 검색</h2>
                   <AppSearch apps={installedApps} open={open} />
                 </>
               ) : (
-                <h2>手电筒已打开</h2>
+                <h2>손전등 켜짐</h2>
               )}
             </div>
           )}
           {!creator && s.choices.length > 0 && !locked && (
             <div className="story-overlay">
-              <span className="eyebrow">故事来到一个岔路口</span>
-              <h3>你会如何选择？</h3>
+              <span className="eyebrow">이야기가 갈림길에 왔습니다</span>
+              <h3>어떻게 선택하시겠어요?</h3>
               {s.choices.map((c) => (
                 <button
                   key={c.target}
@@ -595,7 +595,7 @@ function PhoneRuntime({
           {!creator && s.endings.length > 0 && !locked && (
             <div className="story-overlay ending">
               <span className="eyebrow">ENDING · {s.endings.length}</span>
-              <h2>故事在这里停泊。</h2>
+              <h2>이야기가 여기서 끝납니다.</h2>
               <p>{s.endings[s.endings.length - 1]}</p>
               <button
                 onClick={() => {
@@ -604,15 +604,15 @@ function PhoneRuntime({
                   setLocked(true);
                 }}
               >
-                重新开始
+                다시 시작
               </button>
             </div>
           )}
           {!creator && s.incomingCall && (
             <div className="incoming-call-screen">
               <small>
-                {s.incomingCall.status === "ringing" ? "来电" : "通话中"} ·
-                作品内模拟
+                {s.incomingCall.status === "ringing" ? "수신 전화" : "통화 중"} ·
+                가상 통화
               </small>
               <div className="incoming-avatar">
                 {s.incomingCall.caller.slice(0, 1)}
@@ -626,7 +626,7 @@ function PhoneRuntime({
                   return record?.kind === "audio" && safeMedia(record.media) ? (
                     <audio controls src={safeMedia(record.media)} />
                   ) : (
-                    <p>这是一通虚构来电。</p>
+                    <p>가상의 전화입니다.</p>
                   );
                 })()}
               <div className="incoming-actions">
@@ -649,7 +649,7 @@ function PhoneRuntime({
                 >
                   <PhoneIcon size={25} />
                   <span>
-                    {s.incomingCall.status === "ringing" ? "拒接" : "挂断"}
+                    {s.incomingCall.status === "ringing" ? "거절" : "종료"}
                   </span>
                 </button>
                 {s.incomingCall.status === "ringing" && (
@@ -672,7 +672,7 @@ function PhoneRuntime({
                     }}
                   >
                     <PhoneIcon size={25} />
-                    <span>接听</span>
+                    <span>받기</span>
                   </button>
                 )}
               </div>
@@ -733,7 +733,7 @@ function PhoneRuntime({
                   ))}
               </div>
               <button className="switcher-done" onClick={() => setPanel("")}>
-                完成
+                완료
               </button>
             </div>
           )}
@@ -753,7 +753,7 @@ function PhoneRuntime({
                     setContextApp("");
                   }}
                 >
-                  打开 App
+                  앱 열기
                 </button>
                 <button
                   onClick={() => {
@@ -761,9 +761,9 @@ function PhoneRuntime({
                     setPanel("search");
                   }}
                 >
-                  在 App 库中查看
+                  앱 보관함에서 보기
                 </button>
-                <button onClick={() => setContextApp("")}>取消</button>
+                <button onClick={() => setContextApp("")}>취소</button>
               </div>
             </div>
           )}
@@ -775,7 +775,7 @@ function PhoneRuntime({
           )}
           <button
             className="home-indicator"
-            aria-label="返回桌面"
+            aria-label="홈 화면으로 돌아가기"
             onClick={() => {
               if (gestureConsumed.current) return;
               if (locked) {
@@ -810,7 +810,7 @@ function AppSearch({
       <input
         autoFocus
         value={q}
-        placeholder="App 名称"
+        placeholder="앱 이름"
         onChange={(e) => set(e.target.value)}
       />
       {apps
@@ -848,7 +848,7 @@ function Media({ item }: { item: Item }) {
       <strong>{item.id.includes("ticket") ? "09 · 01" : "雨 后"}</strong>
       <small>
         {item.id.includes("ticket")
-          ? "16:30 · 一张未完成的约定"
+          ? "16:30 · 一张未완료的约定"
           : "a little moment of quiet"}
       </small>
     </div>
@@ -925,10 +925,10 @@ function AppContent({
       {detail.password && !creator && !unlocks.includes(detail.id) ? (
         <div className="locked-note">
           <LockKeyhole size={36} />
-          <h3>这条内容已锁定</h3>
+          <h3>잠긴 콘텐츠입니다</h3>
           <input
             type="password"
-            placeholder="内容密码"
+            placeholder="콘텐츠 암호"
             value={pw}
             onChange={(e) => setPw(e.target.value)}
           />
@@ -938,10 +938,10 @@ function AppContent({
                 setUnlocks([...unlocks, detail.id]);
                 onRead(detail.id);
                 setPwError("");
-              } else setPwError("密码不正确");
+              } else setPwError("암호가 올바르지 않습니다");
             }}
           >
-            解锁内容
+            콘텐츠 잠금 해제
           </button>
           <small>{pwError}</small>
         </div>
@@ -984,7 +984,7 @@ function AppContent({
     return (
       <>
         <div className="catalog-slot" hidden={!!detail}>
-          <Suspense fallback={<div className="catalog-loading">正在打开…</div>}>
+          <Suspense fallback={<div className="catalog-loading">여는 중…</div>}>
             <Skin
               appId={app.id}
               owner={work.phone.owner}
@@ -1020,7 +1020,7 @@ function AppContent({
           ) : (
             <>
               <div className="app-nav">
-                <button aria-label="返回" onClick={back}>
+                <button aria-label="뒤로" onClick={back}>
                   <ChevronLeft size={23} />
                 </button>
                 <strong>{detail.title}</strong>
@@ -1034,9 +1034,9 @@ function AppContent({
   return (
     <>
       <div className="app-nav">
-        <button onClick={back} aria-label="返回">
+        <button onClick={back} aria-label="뒤로">
           <ChevronLeft size={23} />
-          {detail || thread ? "返回" : ""}
+          {detail || thread ? "뒤로" : ""}
         </button>
         <strong>{thread || name}</strong>
         <button
@@ -1050,7 +1050,7 @@ function AppContent({
                     )
                     ?.focus()
           }
-          aria-label={creator ? "新增内容" : "搜索内容"}
+          aria-label={creator ? "콘텐츠 추가" : "콘텐츠 검색"}
         >
           {creator ? <Plus size={22} /> : <Search size={20} />}
         </button>
@@ -1074,7 +1074,7 @@ function AppContent({
         detailView
       ) : app.engine === "messaging" && thread ? (
         <div className="chat-content">
-          <div className="chat-time">2026 年 9 月 1 日</div>
+          <div className="chat-time">2026년 9월 1일</div>
           {shown
             .filter((i) => i.title === thread)
             .map((i) => (
@@ -1092,7 +1092,7 @@ function AppContent({
                   ) : i.kind === "transfer" ? (
                     <span className="transfer">
                       ¥ {i.body}
-                      <small>虚构转账记录</small>
+                      <small>가상 이체 기록</small>
                     </span>
                   ) : (
                     i.body
@@ -1108,11 +1108,11 @@ function AppContent({
             ))}
           {creator ? (
             <button className="chat-compose" onClick={onAdd}>
-              ＋ 添加一条消息
+              ＋ 메시지 추가
             </button>
           ) : (
             <div className="chat-compose muted">
-              根据剧情推进，互动回复将在这里出现。
+              이야기가 진행되면 답장이 여기에 표시됩니다.
             </div>
           )}
         </div>
@@ -1124,7 +1124,7 @@ function AppContent({
             <div className="phone-search">
               <Search size={15} />
               <input
-                placeholder={`搜索${name}`}
+                placeholder={`검색${name}`}
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
               />
@@ -1158,14 +1158,14 @@ function AppContent({
             <>
               <div className="media-heading">
                 <h1>{tab}</h1>
-                <p>{filtered.length} 个故事片段</p>
+                <p>{filtered.length} 개의 이야기</p>
               </div>
               <div className="media-grid">
                 {filtered.map((i) => (
                   <button key={i.id} onClick={() => read(i)}>
                     <Media item={i} />
                     <span>
-                      {i.title} {creator && i.hidden ? "· 隐藏" : ""}
+                      {i.title} {creator && i.hidden ? "· 숨김" : ""}
                     </span>
                   </button>
                 ))}
@@ -1182,7 +1182,7 @@ function AppContent({
                     <strong>{i.sender}</strong>
                     <small>{i.time}</small>
                   </div>
-                  <button aria-label="查看帖子详情" onClick={() => read(i)}>
+                  <button aria-label="게시물 보기" onClick={() => read(i)}>
                     <MoreHorizontal size={20} />
                   </button>
                 </div>
@@ -1191,7 +1191,7 @@ function AppContent({
                 </button>
                 <div className="post-actions">
                   <button
-                    aria-label="虚构点赞"
+                    aria-label="좋아요"
                     onClick={() =>
                       setLikes(
                         likes.includes(i.id)
@@ -1205,11 +1205,11 @@ function AppContent({
                       fill={likes.includes(i.id) ? "#d67670" : "none"}
                     />
                   </button>
-                  <button aria-label="查看评论" onClick={() => read(i)}>
+                  <button aria-label="댓글 보기" onClick={() => read(i)}>
                     <MessageCircle size={22} />
                   </button>
                   <small>
-                    {i.likes + (likes.includes(i.id) ? 1 : 0)} 次虚构喜欢
+                    {i.likes + (likes.includes(i.id) ? 1 : 0)} 개의 좋아요
                   </small>
                 </div>
                 <button className="post-text" onClick={() => read(i)}>
@@ -1250,25 +1250,25 @@ function AppContent({
           {!filtered.length && app.engine !== "messaging" && (
             <div className="empty-app">
               <app.icon size={36} />
-              <h3>这一页还很安静</h3>
+              <h3>아직 콘텐츠가 없습니다</h3>
               <p>
                 {creator
-                  ? "添加属于这个 App 的故事内容。"
-                  : "暂时没有可浏览的内容。"}
+                  ? "이 앱의 콘텐츠를 추가하세요."
+                  : "표시할 콘텐츠가 없습니다."}
               </p>
             </div>
           )}
           {creator && (
             <button className="phone-add" onClick={onAdd}>
               <Plus size={15} />
-              添加
+              추가
               {app.engine === "messaging"
-                ? "聊天"
+                ? "채팅"
                 : app.engine === "social"
-                  ? "帖子"
+                  ? "게시물"
                   : app.engine === "media"
-                    ? "素材"
-                    : "内容"}
+                    ? "자료"
+                    : "콘텐츠"}
             </button>
           )}
         </div>

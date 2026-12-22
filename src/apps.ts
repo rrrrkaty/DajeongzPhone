@@ -34,21 +34,21 @@ const systemApps = new Set([
   "settings",
 ]);
 export function category(id: string) {
-  if (systemApps.has(id)) return "系统";
+  if (systemApps.has(id)) return "시스템";
   const app = registry.find((a) => a.id === id);
-  if (!app) return "自定义";
+  if (!app) return "사용자 지정";
   return (
     (
       {
-        messaging: "通讯",
-        social: "社交",
-        media: "影音",
-        records: "生活",
-        document: "工具",
-        settings: "工具",
-        calculator: "工具",
+        messaging: "커뮤니케이션",
+        social: "소셜",
+        media: "미디어",
+        records: "라이프스타일",
+        document: "도구",
+        settings: "도구",
+        calculator: "도구",
       } as Record<string, string>
-    )[app.engine] || "工具"
+    )[app.engine] || "도구"
   );
 }
 export function installApp(w: Work, id: string) {
