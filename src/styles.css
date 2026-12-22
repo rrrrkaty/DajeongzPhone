@@ -751,6 +751,12 @@ svg {
     #b7bfa9
   );
 }
+.wallpaper-photo .app-name,
+.wallpaper-photo .status-bar,
+.wallpaper-photo .lock-clock,
+.wallpaper-photo .lock-date {
+  text-shadow: 0 1px 8px rgb(0 0 0 / 45%);
+}
 .wallpaper-orb {
   position: absolute;
   pointer-events: none;

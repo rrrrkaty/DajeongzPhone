@@ -42,6 +42,10 @@
         "wallpaper": {
           "type": "string"
         },
+        "wallpaperImage": {
+          "default": "",
+          "type": "string"
+        },
         "theme": {
           "type": "string",
           "enum": [
