@@ -3,7 +3,7 @@
  "id": "found-phone",
  "title": "捡到的手机",
  "description": "IAN 的手机。汉江的那个夜晚，和第二天早上。",
- "revision": 11,
+ "revision": 12,
  "phone": {
   "owner": "IAN",
   "passcode": "0709",
@@ -170,6 +170,13 @@
    "phone": "",
    "avatar": "",
    "bio": "经纪人"
+  },
+  {
+   "id": "unknown",
+   "name": "010-****-0719",
+   "phone": "010-****-0719",
+   "avatar": "",
+   "bio": "未知号码"
   }
  ],
  "chats": [
@@ -1314,6 +1321,69 @@
      "meta": {
       "translation": "내일 10시 연습 잊지 마요"
      }
+    },
+    {
+     "id": "sms-2",
+     "senderId": "owner",
+     "body": "好的姐姐 我早点睡",
+     "time": "2026-12-21 20:06",
+     "meta": {
+      "translation": "넵 언니 일찍 잘게요"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sms-unknown",
+   "app": "messages",
+   "title": "010-****-0719",
+   "participants": [
+    "unknown",
+    "owner"
+   ],
+   "messages": [
+    {
+     "id": "sms-threat-photo",
+     "senderId": "unknown",
+     "body": "照片",
+     "time": "2026-12-21 23:26",
+     "meta": {
+      "translation": "사진"
+     },
+     "kind": "image",
+     "media": "data:image/jpeg;base64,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",
+     "hidden": true
+    },
+    {
+     "id": "sms-threat-1",
+     "senderId": "unknown",
+     "body": "我都看见了",
+     "time": "2026-12-21 23:26",
+     "meta": {
+      "translation": "다 봤어"
+     },
+     "hidden": true
+    },
+    {
+     "id": "sms-threat-2",
+     "senderId": "unknown",
+     "body": "你跟她分手 我就不发",
+     "time": "2026-12-21 23:26",
+     "meta": {
+      "translation": "스텔라랑 헤어져 그럼 안 올릴게"
+     },
+     "hidden": true
+    },
+    {
+     "id": "sms-threat-last",
+     "senderId": "unknown",
+     "body": "明天早上之前给我答复",
+     "time": "2026-12-21 23:26",
+     "meta": {
+      "unread": "1",
+      "translation": "내일 아침까지 답해"
+     },
+     "hidden": true
     }
    ]
   }
@@ -1340,6 +1410,30 @@
     }
    },
    {
+    "id": "ig-dm-cheer13",
+    "title": "seoulcat7",
+    "body": "下次签售见 那时也写长长的信吧",
+    "time": "2026-12-22 17:47",
+    "sender": "seoulcat7",
+    "folder": "私信",
+    "hidden": true,
+    "meta": {
+     "unread": "1"
+    }
+   },
+   {
+    "id": "ig-dm-hate12",
+    "title": "last_message_kr",
+    "body": "幸不幸福都与我无关了 再见",
+    "time": "2026-12-22 17:45",
+    "sender": "last_message_kr",
+    "folder": "私信",
+    "hidden": true,
+    "meta": {
+     "unread": "1"
+    }
+   },
+   {
     "id": "ig-cmt-apology-2",
     "title": "评论",
     "body": "seoulcat7: 汉江夜里风大 下次多穿点",
@@ -1352,6 +1446,18 @@
     }
    },
    {
+    "id": "ig-dm-cheer12",
+    "title": "jellyday",
+    "body": "比起汉江照片 道歉文会被记住更久",
+    "time": "2026-12-22 17:43",
+    "sender": "jellyday",
+    "folder": "私信",
+    "hidden": true,
+    "meta": {
+     "unread": "1"
+    }
+   },
+   {
     "id": "ig-cmt-apology-1",
     "title": "评论",
     "body": "breadian_: 等到了 谢谢你说出来",
@@ -1361,6 +1467,42 @@
     "hidden": true,
     "meta": {
      "target": "ig-apology"
+    }
+   },
+   {
+    "id": "ig-dm-cheer11",
+    "title": "ianbread_",
+    "body": "不是退团太好了 明天练习也为你加油",
+    "time": "2026-12-22 17:39",
+    "sender": "ianbread_",
+    "folder": "私信",
+    "hidden": true,
+    "meta": {
+     "unread": "1"
+    }
+   },
+   {
+    "id": "ig-dm-hate11",
+    "title": "album_seller_2",
+    "body": "道歉也已经晚了 脱粉就是脱粉",
+    "time": "2026-12-22 17:38",
+    "sender": "album_seller_2",
+    "folder": "私信",
+    "hidden": true,
+    "meta": {
+     "unread": "1"
+    }
+   },
+   {
+    "id": "ig-dm-cheer10",
+    "title": "breadian",
+    "body": "道歉文读了 边哭边读 谢谢你说出来",
+    "time": "2026-12-22 17:36",
+    "sender": "breadian",
+    "folder": "私信",
+    "hidden": true,
+    "meta": {
+     "unread": "1"
     }
    },
    {
@@ -1402,11 +1544,119 @@
     }
    },
    {
+    "id": "ig-dm-hate10",
+    "title": "not_a_fan_anymore",
+    "body": "想到装亲密演戏就起鸡皮疙瘩",
+    "time": "2026-12-22 10:03",
+    "sender": "not_a_fan_anymore",
+    "folder": "私信",
+    "hidden": true,
+    "meta": {
+     "unread": "1"
+    }
+   },
+   {
+    "id": "ig-dm-cheer9",
+    "title": "k_jiwoo22",
+    "body": "在反复看舞台视频 实力就是答案 我会等",
+    "time": "2026-12-22 10:01",
+    "sender": "k_jiwoo22",
+    "folder": "私信",
+    "hidden": true,
+    "meta": {
+     "unread": "1"
+    }
+   },
+   {
+    "id": "ig-dm-hate9",
+    "title": "silent_fan88",
+    "body": "失望得说不出话 暂时不想看了",
+    "time": "2026-12-22 09:54",
+    "sender": "silent_fan88",
+    "folder": "私信",
+    "hidden": true,
+    "meta": {
+     "unread": "1"
+    }
+   },
+   {
+    "id": "ig-dm-cheer8",
+    "title": "dodo_kr",
+    "body": "偷拍威胁的人最坏 不是你们的错",
+    "time": "2026-12-22 09:52",
+    "sender": "dodo_kr",
+    "folder": "私信",
+    "hidden": true,
+    "meta": {
+     "unread": "1"
+    }
+   },
+   {
+    "id": "ig-dm-hate8",
+    "title": "kpop_bye_01",
+    "body": "拿粉丝的钱约会 真无语",
+    "time": "2026-12-22 09:46",
+    "sender": "kpop_bye_01",
+    "folder": "私信",
+    "hidden": true,
+    "meta": {
+     "unread": "1"
+    }
+   },
+   {
+    "id": "ig-dm-cheer7",
+    "title": "stella.jelly",
+    "body": "Stella姐姐和IAN都是我的最爱 要幸福啊",
+    "time": "2026-12-22 09:44",
+    "sender": "stella.jelly",
+    "folder": "私信",
+    "hidden": true,
+    "meta": {
+     "unread": "1"
+    }
+   },
+   {
+    "id": "ig-dm-cheer6",
+    "title": "yuna.smile",
+    "body": "别哭 IAN 吃饭了吗 我最担心这个",
+    "time": "2026-12-22 09:39",
+    "sender": "yuna.smile",
+    "folder": "私信",
+    "hidden": true,
+    "meta": {
+     "unread": "1"
+    }
+   },
+   {
+    "id": "ig-dm-hate7",
+    "title": "truthseeker9",
+    "body": "公司回应出来之前不要上节目",
+    "time": "2026-12-22 09:37",
+    "sender": "truthseeker9",
+    "folder": "私信",
+    "hidden": true,
+    "meta": {
+     "unread": "1"
+    }
+   },
+   {
     "id": "ig-dm-hate3",
     "title": "angryfan_03",
     "body": "这样的话为什么装作认真读粉丝信 太失望了",
     "time": "2026-12-22 09:36",
     "sender": "angryfan_03",
+    "folder": "私信",
+    "hidden": true,
+    "meta": {
+     "unread": "1"
+    }
+   },
+   {
+    "id": "ig-dm-cheer5",
+    "title": "jiwoo_fan2",
+    "body": "四个人在一起的样子最好 谁都不能少",
+    "time": "2026-12-22 09:33",
+    "sender": "jiwoo_fan2",
     "folder": "私信",
     "hidden": true,
     "meta": {
@@ -1426,6 +1676,18 @@
     }
    },
    {
+    "id": "ig-dm-hate6",
+    "title": "unfollow_kr",
+    "body": "今天起脱粉 小卡全卖掉",
+    "time": "2026-12-22 09:29",
+    "sender": "unfollow_kr",
+    "folder": "私信",
+    "hidden": true,
+    "meta": {
+     "unread": "1"
+    }
+   },
+   {
     "id": "ig-cmt-st5-3",
     "title": "评论",
     "body": "kpop_truth_22: 藏着不说最差劲",
@@ -1435,6 +1697,18 @@
     "hidden": true,
     "meta": {
      "target": "ig-st-5"
+    }
+   },
+   {
+    "id": "ig-dm-cheer4",
+    "title": "hana__kim",
+    "body": "签售时你记得我的名字 我到现在都感激 这次也相信你",
+    "time": "2026-12-22 09:28",
+    "sender": "hana__kim",
+    "folder": "私信",
+    "hidden": true,
+    "meta": {
+     "unread": "1"
     }
    },
    {
@@ -1498,6 +1772,18 @@
     }
    },
    {
+    "id": "ig-dm-hate5",
+    "title": "user7712093",
+    "body": "有谈恋爱的时间不如多练习",
+    "time": "2026-12-22 09:23",
+    "sender": "user7712093",
+    "folder": "私信",
+    "hidden": true,
+    "meta": {
+     "unread": "1"
+    }
+   },
+   {
     "id": "ig-cmt-ian3-2",
     "title": "评论",
     "body": "seoulcat7: 别在这里问了 安静等吧",
@@ -1534,11 +1820,11 @@
     }
    },
    {
-    "id": "ig-dm-hate1",
-    "title": "user88291047",
-    "body": "欺骗粉丝谈恋爱 脱粉了 专辑全扔掉",
-    "time": "2026-12-22 09:18",
-    "sender": "user88291047",
+    "id": "ig-dm-hate4",
+    "title": "no_more_lies",
+    "body": "骗子们 把专辑钱退给我",
+    "time": "2026-12-22 09:19",
+    "sender": "no_more_lies",
     "folder": "私信",
     "hidden": true,
     "meta": {
@@ -1546,13 +1832,11 @@
     }
    },
    {
-    "id": "ig-dm-sasaeng",
-    "title": "ian_only_0719",
-    "body": "我都看见了\n你跟她分手 我就不发\n明天早上之前给我答复",
-    "time": "2026-12-21 23:26",
-    "sender": "ian_only_0719",
-    "kind": "image",
-    "media": "data:image/jpeg;base64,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",
+    "id": "ig-dm-hate1",
+    "title": "user88291047",
+    "body": "欺骗粉丝谈恋爱 脱粉了 专辑全扔掉",
+    "time": "2026-12-22 09:18",
+    "sender": "user88291047",
     "folder": "私信",
     "hidden": true,
     "meta": {
@@ -1796,6 +2080,80 @@
   ],
   "twitter": [
    {
+    "id": "x-after-1",
+    "title": "粉丝帖子",
+    "body": "回应出来了就好 好好活动 那就是答案",
+    "time": "2026-12-22 17:52",
+    "sender": "seoulcat",
+    "kind": "post",
+    "likes": 15800,
+    "hidden": true,
+    "comments": [
+     "breadian_: 对",
+     "mochi_0117: 签售见"
+    ],
+    "meta": {
+     "handle": "seoulcat7",
+     "views": "480K",
+     "reposts": "3.1K"
+    }
+   },
+   {
+    "id": "x-f3",
+    "title": "帖子",
+    "body": "我就到这里 脱粉了 谢谢这段时间",
+    "time": "2026-12-22 17:49",
+    "sender": "last_message_kr",
+    "kind": "post",
+    "likes": 1900,
+    "hidden": true,
+    "comments": [
+     "seoulcat7: 安静离开也是礼貌 走好"
+    ],
+    "meta": {
+     "handle": "last_message_kr",
+     "views": "203K",
+     "reposts": "310"
+    }
+   },
+   {
+    "id": "x-f2",
+    "title": "粉丝帖子",
+    "body": "看到经纪人说明天去练习 活动会继续",
+    "time": "2026-12-22 17:46",
+    "sender": "jellyday_9",
+    "kind": "post",
+    "likes": 13700,
+    "hidden": true,
+    "comments": [
+     "breadian_: 活动继续是最值得庆幸的"
+    ],
+    "meta": {
+     "handle": "jellyday_9",
+     "views": "411K",
+     "reposts": "2.9K"
+    }
+   },
+   {
+    "id": "x-f1",
+    "title": "粉丝帖子",
+    "body": "两篇道歉文都读了 四个人长久地走下去吧",
+    "time": "2026-12-22 17:40",
+    "sender": "ianbread_",
+    "kind": "post",
+    "likes": 22400,
+    "hidden": true,
+    "comments": [
+     "mochi_0117: 长久地走下去",
+     "jellyday_9: 四个人最棒"
+    ],
+    "meta": {
+     "handle": "ianbread_",
+     "views": "689K",
+     "reposts": "7.1K"
+    }
+   },
+   {
     "id": "x-apology-st",
     "title": "官方帖子",
     "body": "对不起，还有谢谢。我不想说谎。— Stella",
@@ -1858,6 +2216,44 @@
     }
    },
    {
+    "id": "x-call2",
+    "title": "粉丝帖子",
+    "body": "在旧Vlog里找到了Stella给IAN准备面包的画面",
+    "time": "2026-12-22 10:18",
+    "sender": "stella.jelly",
+    "kind": "post",
+    "likes": 14300,
+    "hidden": true,
+    "comments": [
+     "hana__kim: 那个画面我也记得",
+     "breadian_: 准备面包的姐姐"
+    ],
+    "meta": {
+     "handle": "stella.jelly",
+     "views": "528K",
+     "reposts": "4.5K"
+    }
+   },
+   {
+    "id": "x-call1",
+    "title": "粉丝帖子",
+    "body": "便利店软糖昨天开始打折 原来那包软糖就是那包",
+    "time": "2026-12-22 10:15",
+    "sender": "seoulcat7",
+    "kind": "post",
+    "likes": 11800,
+    "hidden": true,
+    "comments": [
+     "dodo_kr: 我昨天也买了两包",
+     "jellyday_9: 软糖叙事完整了"
+    ],
+    "meta": {
+     "handle": "seoulcat7",
+     "views": "466K",
+     "reposts": "4.0K"
+    }
+   },
+   {
     "id": "x-earphone",
     "title": "粉丝帖子",
     "body": "舞台上 Stella 替 IAN 整理耳返的画面。她一直是这样照顾她的",
@@ -1874,6 +2270,43 @@
      "handle": "jellyday_9",
      "views": "1.4M",
      "reposts": "19K"
+    }
+   },
+   {
+    "id": "x-c3",
+    "title": "帖子",
+    "body": "回应越晚 脱粉只会越多",
+    "time": "2026-12-22 09:55",
+    "sender": "kpop_bye_01",
+    "kind": "post",
+    "likes": 2600,
+    "hidden": true,
+    "comments": [
+     "breadian_: 没看到不要催促的帖子吗"
+    ],
+    "meta": {
+     "handle": "kpop_bye_01",
+     "views": "351K",
+     "reposts": "640"
+    }
+   },
+   {
+    "id": "x-c2",
+    "title": "粉丝帖子",
+    "body": "在给海外粉丝翻译情况 请停止猜测",
+    "time": "2026-12-22 09:50",
+    "sender": "mochi_0117",
+    "kind": "post",
+    "likes": 9200,
+    "hidden": true,
+    "comments": [
+     "hana__kim: 谢谢翻译",
+     "seoulcat7: 猜测帖我举报了"
+    ],
+    "meta": {
+     "handle": "mochi_0117",
+     "views": "402K",
+     "reposts": "3.2K"
     }
    },
    {
@@ -1896,6 +2329,25 @@
     }
    },
    {
+    "id": "x-c1",
+    "title": "粉丝帖子",
+    "body": "重新发了IAN直拍合集 她是靠实力说话的孩子",
+    "time": "2026-12-22 09:42",
+    "sender": "breadian_",
+    "kind": "post",
+    "likes": 18900,
+    "hidden": true,
+    "comments": [
+     "ianbread_: 我是看直拍入坑的",
+     "k_jiwoo22: 现场就是答案"
+    ],
+    "meta": {
+     "handle": "breadian_",
+     "views": "733K",
+     "reposts": "6.5K"
+    }
+   },
+   {
     "id": "x-fan-2",
     "title": "粉丝帖子",
     "body": "说要脱粉的人怎么这么多 先听听本人怎么说",
@@ -1911,7 +2363,7 @@
     "meta": {
      "handle": "seoulcat7",
      "views": "388K",
-     "reposts": "2,940"
+     "reposts": "2.9K"
     }
    },
    {
@@ -1935,6 +2387,80 @@
     }
    },
    {
+    "id": "x-m6",
+    "title": "日常帖子",
+    "body": "热搜出现汉江 还以为是天气话题",
+    "time": "2026-12-22 09:31",
+    "sender": "ramenking88",
+    "kind": "post",
+    "likes": 640,
+    "hidden": true,
+    "comments": [
+     "minsu_daily: 我也以为是天气"
+    ],
+    "meta": {
+     "handle": "ramenking88",
+     "views": "96K",
+     "reposts": "88"
+    }
+   },
+   {
+    "id": "x-m5",
+    "title": "粉丝帖子",
+    "body": "加上Yuna和Jiwoo是四个人 求求四个人就这样走下去",
+    "time": "2026-12-22 09:29",
+    "sender": "yunaholic",
+    "kind": "post",
+    "likes": 15600,
+    "hidden": true,
+    "comments": [
+     "jiwoo_fan2: 四个都要守护",
+     "yuna.smile: 我们四个永远在一起"
+    ],
+    "meta": {
+     "handle": "yunaholic",
+     "views": "590K",
+     "reposts": "5.1K"
+    }
+   },
+   {
+    "id": "x-m4",
+    "title": "粉丝帖子",
+    "body": "照片里能看到Stella替IAN挡风…",
+    "time": "2026-12-22 09:25",
+    "sender": "jellyday_9",
+    "kind": "post",
+    "likes": 21700,
+    "hidden": true,
+    "comments": [
+     "stella.jelly: 那个画面让我鼻子一酸",
+     "breadian_: 她一直这样照顾她"
+    ],
+    "meta": {
+     "handle": "jellyday_9",
+     "views": "812K",
+     "reposts": "9.3K"
+    }
+   },
+   {
+    "id": "x-m3",
+    "title": "日常帖子",
+    "body": "一大早热搜就乱了 正在补课发生了什么",
+    "time": "2026-12-22 09:22",
+    "sender": "minsu_daily",
+    "kind": "post",
+    "likes": 980,
+    "hidden": true,
+    "comments": [
+     "dodo_kr: 我也在跟进中"
+    ],
+    "meta": {
+     "handle": "minsu_daily",
+     "views": "188K",
+     "reposts": "210"
+    }
+   },
+   {
     "id": "x-fan-1",
     "title": "粉丝帖子",
     "body": "照片里的长椅是汉江吧…希望她们是真的",
@@ -1950,7 +2476,26 @@
     "meta": {
      "handle": "jellyday_9",
      "views": "640K",
-     "reposts": "8,102"
+     "reposts": "8.1K"
+    }
+   },
+   {
+    "id": "x-m2",
+    "title": "帖子",
+    "body": "藏着活动就是欺骗粉丝 为什么都护着",
+    "time": "2026-12-22 09:16",
+    "sender": "user7712093",
+    "kind": "post",
+    "likes": 3100,
+    "hidden": true,
+    "comments": [
+     "seoulcat7: 不是护着 是在等",
+     "no_more_lies: 欺骗就是欺骗"
+    ],
+    "meta": {
+     "handle": "user7712093",
+     "views": "438K",
+     "reposts": "862"
     }
    },
    {
@@ -1969,7 +2514,26 @@
     "meta": {
      "handle": "kpop_truth_22",
      "views": "512K",
-     "reposts": "1,204"
+     "reposts": "1.2K"
+    }
+   },
+   {
+    "id": "x-m1",
+    "title": "粉丝帖子",
+    "body": "如果偷拍还威胁的传闻是真的 那个人才是最大的问题",
+    "time": "2026-12-22 09:14",
+    "sender": "hana__kim",
+    "kind": "post",
+    "likes": 12400,
+    "hidden": true,
+    "comments": [
+     "breadian_: 威胁最坏了",
+     "jellyday_9: 先抓拍照片的人吧"
+    ],
+    "meta": {
+     "handle": "hana__kim",
+     "views": "701K",
+     "reposts": "4.8K"
     }
    },
    {
@@ -2089,6 +2653,23 @@
      "handle": "nightowl_kr",
      "views": "9.7K",
      "reposts": "15"
+    }
+   },
+   {
+    "id": "x-9",
+    "title": "日常帖子",
+    "body": "今晚吃什么 紫菜包饭还是拉面",
+    "time": "2026-12-21 21:20",
+    "sender": "dodo_kr",
+    "kind": "post",
+    "likes": 143,
+    "comments": [
+     "ramenking88: 拉面加两个鸡蛋"
+    ],
+    "meta": {
+     "handle": "dodo_kr",
+     "views": "7.8K",
+     "reposts": "5"
     }
    },
    {
@@ -2217,22 +2798,20 @@
     }
    },
    {
-    "id": "x-after-1",
+    "id": "x-8",
     "title": "粉丝帖子",
-    "body": "回应出来了就好 好好活动 那就是答案",
-    "time": "2026-12-21 17:52",
-    "sender": "seoulcat",
+    "body": "Jiwoo的高音部分现场听真的起鸡皮疙瘩",
+    "time": "2026-12-21 17:40",
+    "sender": "jiwoo_fan2",
     "kind": "post",
-    "likes": 15800,
-    "hidden": true,
+    "likes": 512,
     "comments": [
-     "breadian_: 对",
-     "mochi_0117: 签售见"
+     "k_jiwoo22: 昨天预录那段是传奇"
     ],
     "meta": {
-     "handle": "seoulcat7",
-     "views": "480K",
-     "reposts": "3,102"
+     "handle": "jiwoo_fan2",
+     "views": "26K",
+     "reposts": "54"
     }
    }
   ],
@@ -3274,13 +3853,28 @@
   },
   {
    "id": "threat-arrive",
-   "label": "陌生私信",
+   "label": "陌生短信",
    "type": "delay",
    "delayMs": 1500,
    "actions": [
     {
      "type": "unlock",
-     "key": "ig-dm-sasaeng",
+     "key": "sms-threat-photo",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "sms-threat-1",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "sms-threat-2",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "sms-threat-last",
      "value": true
     },
     {
@@ -3291,15 +3885,15 @@
     {
      "type": "notification",
      "key": "",
-     "value": "Instagram：ian_only_0719 发来私信"
+     "value": "信息：010-****-0719 发来短信"
     }
    ]
   },
   {
    "id": "read-threat",
-   "label": "查看威胁私信",
+   "label": "查看威胁短信",
    "event": "read",
-   "target": "ig-dm-sasaeng",
+   "target": "sms-threat-last",
    "next": [
     "choice-threat"
    ]
@@ -3455,6 +4049,66 @@
     {
      "type": "unlock",
      "key": "ig-dm-hate3",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-cheer4",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-cheer5",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-cheer6",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-hate4",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-hate5",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-hate6",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "x-m1",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "x-m2",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "x-m3",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "x-m4",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "x-m5",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "x-m6",
      "value": true
     },
     {
@@ -3648,6 +4302,51 @@
      "value": true
     },
     {
+     "type": "unlock",
+     "key": "x-c1",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "x-c2",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "x-c3",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-cheer7",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-cheer8",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-cheer9",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-hate7",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-hate8",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-hate9",
+     "value": true
+    },
+    {
      "type": "variable",
      "key": "route",
      "value": "comfort"
@@ -3716,6 +4415,51 @@
     {
      "type": "unlock",
      "key": "x-letter",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "x-c1",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "x-c2",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "x-c3",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-cheer7",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-cheer8",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-cheer9",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-hate7",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-hate8",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-hate9",
      "value": true
     },
     {
@@ -3810,6 +4554,51 @@
      "value": true
     },
     {
+     "type": "unlock",
+     "key": "x-c1",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "x-c2",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "x-c3",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-cheer7",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-cheer8",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-cheer9",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-hate7",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-hate8",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-hate9",
+     "value": true
+    },
+    {
      "type": "variable",
      "key": "route",
      "value": "group"
@@ -3894,6 +4683,16 @@
     },
     {
      "type": "unlock",
+     "key": "x-call1",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "x-call2",
+     "value": true
+    },
+    {
+     "type": "unlock",
      "key": "k-mg-6",
      "value": true
     },
@@ -3946,6 +4745,16 @@
     {
      "type": "unlock",
      "key": "x-earphone",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "x-call1",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "x-call2",
      "value": true
     },
     {
@@ -4125,12 +4934,62 @@
     },
     {
      "type": "unlock",
+     "key": "x-f1",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "x-f2",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "x-f3",
+     "value": true
+    },
+    {
+     "type": "unlock",
      "key": "ig-apology",
      "value": true
     },
     {
      "type": "unlock",
      "key": "ig-apology-st",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-cheer10",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-cheer11",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-cheer12",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-cheer13",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-hate10",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-hate11",
+     "value": true
+    },
+    {
+     "type": "unlock",
+     "key": "ig-dm-hate12",
      "value": true
     },
     {
@@ -4262,7 +5121,7 @@
     },
     {
      "event": "read",
-     "target": "ig-dm-sasaeng"
+     "target": "sms-threat-last"
     },
     {
      "choose": "threat-ignore"
@@ -4298,11 +5157,12 @@
    ],
    "ending": "第一章·汉江的软糖：下午五点，公司回应了恋情，你和 Stella 各自发了道歉帖。没有人被要求退团。粉丝的反应比想象中温柔，群里 Yuna 刷了满屏感叹号，Jiwoo 只说了一句“撑得很好”。晚上 Stella 说软糖买了两包，汉江等风小一点再去。",
    "expectUnlocked": [
-    "ig-dm-sasaeng",
+    "sms-threat-last",
     "x-sasaeng",
     "k-mg-4",
-    "ig-dm-cheer1",
-    "ig-dm-hate1",
+    "ig-dm-cheer13",
+    "ig-dm-hate12",
+    "x-f3",
     "x-company",
     "ig-apology",
     "k-end-5"
@@ -4348,7 +5208,7 @@
     },
     {
      "event": "read",
-     "target": "ig-dm-sasaeng"
+     "target": "sms-threat-last"
     },
     {
      "choose": "threat-ignore"
@@ -4384,11 +5244,12 @@
    ],
    "ending": "第一章·汉江的软糖：下午五点，公司回应了恋情，你和 Stella 各自发了道歉帖。没有人被要求退团。粉丝的反应比想象中温柔，群里 Yuna 刷了满屏感叹号，Jiwoo 只说了一句“撑得很好”。晚上 Stella 说软糖买了两包，汉江等风小一点再去。",
    "expectUnlocked": [
-    "ig-dm-sasaeng",
+    "sms-threat-last",
     "x-sasaeng",
     "k-mg-4",
-    "ig-dm-cheer1",
-    "ig-dm-hate1",
+    "ig-dm-cheer13",
+    "ig-dm-hate12",
+    "x-f3",
     "x-company",
     "ig-apology",
     "k-end-5"
@@ -4434,7 +5295,7 @@
     },
     {
      "event": "read",
-     "target": "ig-dm-sasaeng"
+     "target": "sms-threat-last"
     },
     {
      "choose": "threat-ignore"
@@ -4470,11 +5331,12 @@
    ],
    "ending": "第一章·汉江的软糖：下午五点，公司回应了恋情，你和 Stella 各自发了道歉帖。没有人被要求退团。粉丝的反应比想象中温柔，群里 Yuna 刷了满屏感叹号，Jiwoo 只说了一句“撑得很好”。晚上 Stella 说软糖买了两包，汉江等风小一点再去。",
    "expectUnlocked": [
-    "ig-dm-sasaeng",
+    "sms-threat-last",
     "x-sasaeng",
     "k-mg-4",
-    "ig-dm-cheer1",
-    "ig-dm-hate1",
+    "ig-dm-cheer13",
+    "ig-dm-hate12",
+    "x-f3",
     "x-company",
     "ig-apology",
     "k-end-5"
@@ -4520,7 +5382,7 @@
     },
     {
      "event": "read",
-     "target": "ig-dm-sasaeng"
+     "target": "sms-threat-last"
     },
     {
      "choose": "threat-ignore"
@@ -4556,11 +5418,12 @@
    ],
    "ending": "第一章·汉江的软糖：下午五点，公司回应了恋情，你和 Stella 各自发了道歉帖。没有人被要求退团。粉丝的反应比想象中温柔，群里 Yuna 刷了满屏感叹号，Jiwoo 只说了一句“撑得很好”。晚上 Stella 说软糖买了两包，汉江等风小一点再去。",
    "expectUnlocked": [
-    "ig-dm-sasaeng",
+    "sms-threat-last",
     "x-sasaeng",
     "k-mg-4",
-    "ig-dm-cheer1",
-    "ig-dm-hate1",
+    "ig-dm-cheer13",
+    "ig-dm-hate12",
+    "x-f3",
     "x-company",
     "ig-apology",
     "k-end-5"
@@ -4606,7 +5469,7 @@
     },
     {
      "event": "read",
-     "target": "ig-dm-sasaeng"
+     "target": "sms-threat-last"
     },
     {
      "choose": "threat-ignore"
@@ -4642,11 +5505,12 @@
    ],
    "ending": "第一章·汉江的软糖：下午五点，公司回应了恋情，你和 Stella 各自发了道歉帖。没有人被要求退团。粉丝的反应比想象中温柔，群里 Yuna 刷了满屏感叹号，Jiwoo 只说了一句“撑得很好”。晚上 Stella 说软糖买了两包，汉江等风小一点再去。",
    "expectUnlocked": [
-    "ig-dm-sasaeng",
+    "sms-threat-last",
     "x-sasaeng",
     "k-mg-4",
-    "ig-dm-cheer1",
-    "ig-dm-hate1",
+    "ig-dm-cheer13",
+    "ig-dm-hate12",
+    "x-f3",
     "x-company",
     "ig-apology",
     "k-end-5"
@@ -4692,7 +5556,7 @@
     },
     {
      "event": "read",
-     "target": "ig-dm-sasaeng"
+     "target": "sms-threat-last"
     },
     {
      "choose": "threat-ignore"
@@ -4728,11 +5592,12 @@
    ],
    "ending": "第一章·汉江的软糖：下午五点，公司回应了恋情，你和 Stella 各自发了道歉帖。没有人被要求退团。粉丝的反应比想象中温柔，群里 Yuna 刷了满屏感叹号，Jiwoo 只说了一句“撑得很好”。晚上 Stella 说软糖买了两包，汉江等风小一点再去。",
    "expectUnlocked": [
-    "ig-dm-sasaeng",
+    "sms-threat-last",
     "x-sasaeng",
     "k-mg-4",
-    "ig-dm-cheer1",
-    "ig-dm-hate1",
+    "ig-dm-cheer13",
+    "ig-dm-hate12",
+    "x-f3",
     "x-company",
     "ig-apology",
     "k-end-5"
@@ -4778,7 +5643,7 @@
     },
     {
      "event": "read",
-     "target": "ig-dm-sasaeng"
+     "target": "sms-threat-last"
     },
     {
      "choose": "threat-ignore"
@@ -4814,11 +5679,12 @@
    ],
    "ending": "第一章·汉江的软糖：下午五点，公司回应了恋情，你和 Stella 各自发了道歉帖。没有人被要求退团。粉丝的反应比想象中温柔，群里 Yuna 刷了满屏感叹号，Jiwoo 只说了一句“撑得很好”。晚上 Stella 说软糖买了两包，汉江等风小一点再去。",
    "expectUnlocked": [
-    "ig-dm-sasaeng",
+    "sms-threat-last",
     "x-sasaeng",
     "k-mg-4",
-    "ig-dm-cheer1",
-    "ig-dm-hate1",
+    "ig-dm-cheer13",
+    "ig-dm-hate12",
+    "x-f3",
     "x-company",
     "ig-apology",
     "k-end-5"
@@ -4864,7 +5730,7 @@
     },
     {
      "event": "read",
-     "target": "ig-dm-sasaeng"
+     "target": "sms-threat-last"
     },
     {
      "choose": "threat-ignore"
@@ -4900,11 +5766,12 @@
    ],
    "ending": "第一章·汉江的软糖：下午五点，公司回应了恋情，你和 Stella 各自发了道歉帖。没有人被要求退团。粉丝的反应比想象中温柔，群里 Yuna 刷了满屏感叹号，Jiwoo 只说了一句“撑得很好”。晚上 Stella 说软糖买了两包，汉江等风小一点再去。",
    "expectUnlocked": [
-    "ig-dm-sasaeng",
+    "sms-threat-last",
     "x-sasaeng",
     "k-mg-4",
-    "ig-dm-cheer1",
-    "ig-dm-hate1",
+    "ig-dm-cheer13",
+    "ig-dm-hate12",
+    "x-f3",
     "x-company",
     "ig-apology",
     "k-end-5"
@@ -4950,7 +5817,7 @@
     },
     {
      "event": "read",
-     "target": "ig-dm-sasaeng"
+     "target": "sms-threat-last"
     },
     {
      "choose": "threat-ignore"
@@ -4986,11 +5853,12 @@
    ],
    "ending": "第一章·汉江的软糖：下午五点，公司回应了恋情，你和 Stella 各自发了道歉帖。没有人被要求退团。粉丝的反应比想象中温柔，群里 Yuna 刷了满屏感叹号，Jiwoo 只说了一句“撑得很好”。晚上 Stella 说软糖买了两包，汉江等风小一点再去。",
    "expectUnlocked": [
-    "ig-dm-sasaeng",
+    "sms-threat-last",
     "x-sasaeng",
     "k-mg-4",
-    "ig-dm-cheer1",
-    "ig-dm-hate1",
+    "ig-dm-cheer13",
+    "ig-dm-hate12",
+    "x-f3",
     "x-company",
     "ig-apology",
     "k-end-5"
@@ -5036,7 +5904,7 @@
     },
     {
      "event": "read",
-     "target": "ig-dm-sasaeng"
+     "target": "sms-threat-last"
     },
     {
      "choose": "threat-screenshot"
@@ -5118,7 +5986,7 @@
     },
     {
      "event": "read",
-     "target": "ig-dm-sasaeng"
+     "target": "sms-threat-last"
     },
     {
      "choose": "threat-unsent"
