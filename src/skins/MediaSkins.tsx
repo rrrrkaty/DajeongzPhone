@@ -114,7 +114,8 @@ export function SpotifySkin(p: Props) {
               <div>
                 <strong>{i.title}</strong>
                 <small>
-                  {i.sender} · {meta(i, "album")}
+                  {i.sender}
+                  {meta(i, "album") ? " · " + meta(i, "album") : ""}
                 </small>
               </div>
               <small>{meta(i, "duration")}</small>

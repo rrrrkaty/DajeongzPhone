@@ -14,6 +14,7 @@ import {
 import { motion } from "motion/react";
 import { AppDock } from "../vendor/ios-web/Launcher";
 import { category } from "../apps";
+import { isZh, t } from "../lang";
 import type { Work } from "../schema";
 import {
   homeEntries,
@@ -69,7 +70,7 @@ function WidgetFace({
       {widget.type === "calendar" ? (
         <>
           <span className="widget-red">
-            {new Intl.DateTimeFormat("ko-KR", {
+            {new Intl.DateTimeFormat(isZh ? "zh-CN" : "ko-KR", {
               weekday: "long",
               timeZone: "UTC",
             }).format(date)}
@@ -607,7 +608,7 @@ export function HomeLauncher(p: Props) {
         )}
         <button className="home-search" onClick={p.search}>
           <Search size={12} />
-          검색
+          {t("검색", "搜索")}
         </button>
       </div>
       <div data-drop-zone="dock">
@@ -660,13 +661,13 @@ export function HomeLauncher(p: Props) {
             {sheet === "library" ? (
               <>
                 <div className="storefront-title">
-                  <h1>검색</h1>
+                  <h1>{t("검색", "搜索")}</h1>
                   <span>App Store</span>
                 </div>
                 <label className="launcher-search">
                   <Search size={18} />
                   <input
-                    placeholder="모든 앱 검색"
+                    placeholder={t("모든 앱 검색", "搜索所有 App")}
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                   />

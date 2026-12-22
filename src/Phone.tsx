@@ -1,4 +1,5 @@
 import { StatusGlyph } from "./ios/StatusGlyph";
+import { t } from "./lang";
 import { SocialDetail, socialDetailApps } from "./skins/SocialDetails";
 import { NativeCalculator } from "./ios/Calculator";
 import { HomeLauncher } from "./launcher/HomeLauncher";
@@ -312,7 +313,7 @@ function PhoneRuntime({
       setPinOpen(false);
       event("password", pin);
     } else {
-      setPinError("암호가 올바르지 않습니다");
+      setPinError(t("암호가 올바르지 않습니다", "密码不正确"));
       setPinOpen(true);
     }
   };

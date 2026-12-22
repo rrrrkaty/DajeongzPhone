@@ -35,12 +35,13 @@ export default defineConfig(({ command }) => ({
         globIgnores: [
           "index.html",
           "work.json",
+          "work-zh.json",
           "blank-work.json",
           "test-work.json",
         ],
         runtimeCaching: [
           {
-            urlPattern: /\/(?:work|blank-work|test-work)\.json(?:\?.*)?$/,
+            urlPattern: /\/(?:work|work-zh|blank-work|test-work)\.json(?:\?.*)?$/,
             handler: "NetworkFirst",
             options: {
               cacheName: "foundphone-story-data",

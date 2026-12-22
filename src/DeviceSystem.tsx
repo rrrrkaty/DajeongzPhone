@@ -39,6 +39,7 @@ import {
 } from "lucide-react";
 import { motion } from "motion/react";
 import type { Work } from "./schema";
+import { isZh, t } from "./lang";
 export const KeyboardContext = createContext<(open: boolean) => void>(() => {});
 export function NativeComposer({
   creator,
@@ -113,7 +114,7 @@ export function DeviceLock({
           <div className="lock-clock-block">
             <LockKeyhole size={18} />
             <p>
-              {new Intl.DateTimeFormat("ko-KR", {
+              {new Intl.DateTimeFormat(isZh ? "zh-CN" : "ko-KR", {
                 month: "long",
                 day: "numeric",
                 weekday: "long",
@@ -155,10 +156,10 @@ export function DeviceLock({
       ) : (
         <div className="device-passcode">
           <LockKeyhole size={22} />
-          <h2>암호 입력</h2>
+          <h2>{t("암호 입력", "输入密码")}</h2>
           <div
             className={"passcode-dots " + (error ? "pin-shake" : "")}
-            aria-label={"입력됨 " + code.length + "자리 암호"}
+            aria-label={t("입력됨 " + code.length + "자리 암호", "已输入 " + code.length + " 位密码")}
           >
             {Array.from({ length: work.phone.passcode.length }, (_, i) => (
               <i key={i} className={i < code.length ? "filled" : ""} />
@@ -170,7 +171,7 @@ export function DeviceLock({
                 ? "accessible-pin"
                 : "legacy-passcode"
             }
-            aria-label="잠금 화면 암호"
+            aria-label={t("잠금 화면 암호", "锁屏密码")}
             autoComplete="off"
             inputMode="numeric"
             type="password"
@@ -184,7 +185,7 @@ export function DeviceLock({
                 n ? (
                   <button
                     key={i}
-                    aria-label={"암호 키 " + n}
+                    aria-label={t("암호 키 " + n, "密码键 " + n)}
                     onClick={() => digit(n)}
                   >
                     <b>{n}</b>
@@ -214,15 +215,15 @@ export function DeviceLock({
             {error}
           </span>
           {!/^[0-9]+$/.test(work.phone.passcode) && (
-            <button onClick={() => onUnlock(code)}>잠금 해제</button>
+            <button onClick={() => onUnlock(code)}>{t("잠금 해제", "解锁")}</button>
           )}
           <div className="pin-footer">
-            <button onClick={() => setPinOpen(false)}>취소</button>
+            <button onClick={() => setPinOpen(false)}>{t("취소", "取消")}</button>
             <button
-              aria-label="한 자리 삭제"
+              aria-label={t("한 자리 삭제", "删除一位")}
               onClick={() => (code ? digit("⌫") : setPinOpen(false))}
             >
-              {code ? "삭제" : "취소"}
+              {code ? t("삭제", "删除") : t("취소", "取消")}
             </button>
           </div>
         </div>

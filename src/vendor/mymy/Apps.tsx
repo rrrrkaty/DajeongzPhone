@@ -2,6 +2,7 @@
  * igHome/igProfile/igDM/igSheet, xHome. See NOTICE.txt for permission.
  * Author content, DOM globals, timers and media dependencies are excluded. */
 import { Fragment, useEffect, useRef, useState } from "react";
+import { isZh } from "../../lang";
 import {
   ArrowLeft,
   Search,
@@ -128,7 +129,9 @@ export function MymyKakao(p: SkinProps) {
                 const d = new Date(day + "T00:00:00");
                 return Number.isNaN(d.getTime())
                   ? day
-                  : `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${"일월화수목금토"[d.getDay()]}요일`;
+                  : isZh
+                    ? `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 星期${"日一二三四五六"[d.getDay()]}`
+                    : `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${"일월화수목금토"[d.getDay()]}요일`;
               })();
               return (
                 <Fragment key={m.id}>

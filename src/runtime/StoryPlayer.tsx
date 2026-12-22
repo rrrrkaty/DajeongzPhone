@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Phone } from "../Phone";
 import { validateWork, type Work } from "../schema";
+import { isZh, t } from "../lang";
 import "../styles.css";
 import "./player.css";
 function StoryPlayer() {
@@ -45,16 +46,19 @@ function StoryPlayer() {
   }, []);
   useEffect(() => {
     const abort = new AbortController();
+    document.documentElement.lang = isZh ? "zh-CN" : "ko";
     fetch(
       new URLSearchParams(location.search).get("preview") === "test"
         ? "./test-work.json"
         : new URLSearchParams(location.search).get("template") === "blank"
           ? "./blank-work.json"
-          : "./work.json",
+          : isZh
+            ? "./work-zh.json"
+            : "./work.json",
       { signal: abort.signal, cache: "no-cache" },
     )
       .then((r) => {
-        if (!r.ok) throw Error("작품 파일이 없습니다");
+        if (!r.ok) throw Error(t("작품 파일이 없습니다", "找不到作品文件"));
         return r.json();
       })
       .then((x) => {
@@ -72,7 +76,7 @@ function StoryPlayer() {
       {work ? (
         <Phone work={work} />
       ) : (
-        <p role="status">{error || "휴대폰을 여는 중…"}</p>
+        <p role="status">{error || t("휴대폰을 여는 중…", "正在打开手机…")}</p>
       )}
     </main>
   );

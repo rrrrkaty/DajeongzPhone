@@ -103,6 +103,15 @@ try {
   } else if (mode === "build") {
     await mkdir("public", { recursive: true });
     await writeFile("public/work.json", JSON.stringify(work, null, 2) + "\n");
+    {
+      const zh = compileStory(
+        JSON.parse(await readFile("stories/template/story-zh.json", "utf8")),
+      ).work;
+      await writeFile(
+        "public/work-zh.json",
+        JSON.stringify(zh, null, 2) + "\n",
+      );
+    }
     const blank = compileStory(
       JSON.parse(await readFile("stories/blank/story.json", "utf8")),
     ).work;

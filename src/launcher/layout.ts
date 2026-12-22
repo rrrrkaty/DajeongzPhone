@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isZh } from "../lang";
 import { useState, useEffect, useMemo } from "react";
 import { workSchema, type Work } from "../schema";
 export const widgetSchema = z.object({
@@ -143,7 +144,12 @@ export function validateLayout(raw: unknown, input: Work) {
 }
 export function useDeviceLayout(authored: Work, creator = false) {
   const base = useMemo(() => ensureAppStore(authored), [authored]);
-  const key = "foundphone-layout-v1:" + base.id + ":" + base.updatedAt;
+  const key =
+    "foundphone-layout-v1:" +
+    base.id +
+    ":" +
+    base.updatedAt +
+    (isZh ? ":zh" : ":ko");
   const [stored, setStored] = useState(() => {
       try {
         const text = localStorage.getItem(key);
