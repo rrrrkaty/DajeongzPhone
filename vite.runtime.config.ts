@@ -1,4 +1,5 @@
 import { localIconPlugin } from "./scripts/local-icon-plugin";
+import { localVideoPlugin } from "./scripts/local-video-plugin";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
@@ -7,6 +8,7 @@ export default defineConfig(({ command }) => ({
   optimizeDeps: { entries: ["index.html"] },
   plugins: [
     localIconPlugin(command),
+    localVideoPlugin(),
     react(),
     VitePWA({
       registerType: "autoUpdate",
@@ -38,6 +40,7 @@ export default defineConfig(({ command }) => ({
           "work-zh.json",
           "blank-work.json",
           "test-work.json",
+          "videos/**",
         ],
         runtimeCaching: [
           {

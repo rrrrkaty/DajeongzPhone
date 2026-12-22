@@ -1,0 +1,83 @@
+{
+ "ian-1.mp4": {
+  "parts": [
+   "ian-1.mp4.b64.00",
+   "ian-1.mp4.b64.01",
+   "ian-1.mp4.b64.02",
+   "ian-1.mp4.b64.03",
+   "ian-1.mp4.b64.04"
+  ],
+  "bytes": 3796926,
+  "sha256": "2508cdd2302d9ef68f77e78468a1805418c41df7644f10fb4161c87922969819"
+ },
+ "ian-2.mp4": {
+  "parts": [
+   "ian-2.mp4.b64.00",
+   "ian-2.mp4.b64.01",
+   "ian-2.mp4.b64.02",
+   "ian-2.mp4.b64.03"
+  ],
+  "bytes": 2727652,
+  "sha256": "cad17a57c710a56d14193f21e4206ca3e6292e89f93ed01a3a28e9aab53341b5"
+ },
+ "ian-3.mp4": {
+  "parts": [
+   "ian-3.mp4.b64.00",
+   "ian-3.mp4.b64.01",
+   "ian-3.mp4.b64.02",
+   "ian-3.mp4.b64.03"
+  ],
+  "bytes": 2821333,
+  "sha256": "7e91ddc12d2c2cb569722c77ff04cb8bd3d77fc5ad7e7682a3c7d971cef2cfc6"
+ },
+ "ian-4.mp4": {
+  "parts": [
+   "ian-4.mp4.b64.00",
+   "ian-4.mp4.b64.01"
+  ],
+  "bytes": 1592848,
+  "sha256": "afa059d6ff04b9c44fc58f8583afd9e49f49d416b086c88952d0852822dcd6b9"
+ },
+ "stella-1.mp4": {
+  "parts": [
+   "stella-1.mp4.b64.00",
+   "stella-1.mp4.b64.01",
+   "stella-1.mp4.b64.02"
+  ],
+  "bytes": 2290963,
+  "sha256": "9bb7d7fe0ed6f6a7466674327097bfe4a50ebaa4e66f2b6786d1d48a6f40e713"
+ },
+ "stella-2.mp4": {
+  "parts": [
+   "stella-2.mp4.b64.00",
+   "stella-2.mp4.b64.01",
+   "stella-2.mp4.b64.02",
+   "stella-2.mp4.b64.03"
+  ],
+  "bytes": 2767237,
+  "sha256": "21649420ac4c5be3ffea4a15304a5d2b674b7954a1e36f5171be6a6b03dc8298"
+ },
+ "stella-3.mp4": {
+  "parts": [
+   "stella-3.mp4.b64.00",
+   "stella-3.mp4.b64.01",
+   "stella-3.mp4.b64.02",
+   "stella-3.mp4.b64.03",
+   "stella-3.mp4.b64.04",
+   "stella-3.mp4.b64.05",
+   "stella-3.mp4.b64.06",
+   "stella-3.mp4.b64.07"
+  ],
+  "bytes": 6565514,
+  "sha256": "9d6966a79c59cbecc8590b3fc8238f4dbeefe31a21877871e755525eb333bc23"
+ },
+ "stella-4.mp4": {
+  "parts": [
+   "stella-4.mp4.b64.00",
+   "stella-4.mp4.b64.01",
+   "stella-4.mp4.b64.02"
+  ],
+  "bytes": 2174334,
+  "sha256": "1f154c694c684ea1f998ea35b48d40c51c311af3a8bee0c43cb0a1c2449ef981"
+ }
+}

@@ -4170,3 +4170,19 @@ button.vertical-external-play {
 .catalog-slot[hidden] {
   display: none;
 }
+.vertical-mute {
+  position: absolute;
+  top: 52px;
+  right: 10px;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}

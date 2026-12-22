@@ -12,12 +12,15 @@ import {
   Play,
   Plus,
   Search,
+  Share2,
   SkipForward,
   User,
   Users,
   Video,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { safeMedia, type Item } from "../schema";
 import {
   Avatar,
@@ -359,16 +362,94 @@ export function BilibiliSkin(p: Props) {
     </div>
   );
 }
+function formatCount(n: number) {
+  if (n >= 10000) return `${(n / 10000).toFixed(1).replace(/\.0$/, "")}w`;
+  if (n >= 1000) return `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k`;
+  return String(n);
+}
 function VerticalVideo({ p, item }: { p: Props; item: Item }) {
   const [liked, setLiked] = useSkinState<boolean>(p, `liked-${item.id}`, false),
     [saved, setSaved] = useSkinState<boolean>(p, `saved-${item.id}`, false);
   const embedId = /^\d{10,25}$/.test(meta(item, "embed"))
     ? meta(item, "embed")
     : "";
+  const localVideo = /^videos\/[\w-]+\.mp4$/.test(meta(item, "video"))
+    ? meta(item, "video")
+    : "";
   const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const articleRef = useRef<HTMLElement>(null);
+  const manualPause = useRef(false);
+  // TikTok-style: autoplay muted while on screen, pause when scrolled away.
+  useEffect(() => {
+    if (!localVideo || !articleRef.current) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const video = videoRef.current;
+        if (!video) return;
+        if (entries[0].intersectionRatio >= 0.6) {
+          if (!manualPause.current) void video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: [0, 0.6] },
+    );
+    observer.observe(articleRef.current);
+    return () => observer.disconnect();
+  }, [localVideo]);
+  const togglePlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      manualPause.current = false;
+      void video.play().catch(() => {});
+    } else {
+      manualPause.current = true;
+      video.pause();
+    }
+  };
+  const commentCount = Number(meta(item, "commentCount")) || item.comments.length;
+  const shareCount = Number(meta(item, "shareCount")) || 0;
   return (
-    <article className="vertical-video">
-      {embedId && playing ? (
+    <article className="vertical-video" ref={articleRef}>
+      {localVideo ? (
+        <>
+          <video
+            ref={videoRef}
+            src={localVideo}
+            poster={safeMedia(item.media) || undefined}
+            preload="none"
+            loop
+            muted={muted}
+            playsInline
+            onClick={togglePlay}
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+          />
+          {!playing && (
+            <button
+              type="button"
+              className="vertical-external-play"
+              onClick={togglePlay}
+              aria-label={`${t("재생", "播放")} ${item.title}`}
+            >
+              <span className="vertical-play-circle">
+                <Play size={30} fill="white" />
+              </span>
+            </button>
+          )}
+          <button
+            type="button"
+            className="vertical-mute"
+            onClick={() => setMuted(!muted)}
+            aria-label={muted ? t("소리 켜기", "打开声音") : t("소리 끄기", "静音")}
+          >
+            {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+          </button>
+        </>
+      ) : embedId && playing ? (
         <iframe
           className="vertical-embed"
           src={`https://open.douyin.com/player/video?vid=${embedId}&autoplay=1`}
@@ -380,7 +461,7 @@ function VerticalVideo({ p, item }: { p: Props; item: Item }) {
       ) : (
         <Media item={item} />
       )}
-      {embedId && !playing && (
+      {embedId && !localVideo && !playing && (
         <button
           type="button"
           className="vertical-external-play"
@@ -404,17 +485,22 @@ function VerticalVideo({ p, item }: { p: Props; item: Item }) {
           onClick={() => setLiked(!liked)}
         >
           <Heart size={29} fill={liked ? "#f44368" : "white"} />
-          <small>{item.likes + (liked ? 1 : 0)}</small>
+          <small>{formatCount(item.likes + (liked ? 1 : 0))}</small>
         </button>
         <button aria-label={`评论${item.title}`} onClick={() => p.onItem(item)}>
           <MessageCircle size={29} />
-          <small>{item.comments.length}</small>
+          <small>{formatCount(commentCount)}</small>
         </button>
         <button
           aria-label={`收藏${item.title}`}
           onClick={() => setSaved(!saved)}
         >
           <Bookmark size={27} fill={saved ? "#f8cc55" : "none"} />
+          <small>{formatCount(Number(meta(item, "saveCount")) || 0)}</small>
+        </button>
+        <button aria-label={`分享${item.title}`} onClick={() => p.onItem(item)}>
+          <Share2 size={27} />
+          <small>{formatCount(shareCount)}</small>
         </button>
       </div>
       <button className="vertical-caption" onClick={() => p.onItem(item)}>
