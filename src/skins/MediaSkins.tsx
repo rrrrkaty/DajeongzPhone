@@ -362,25 +362,35 @@ export function BilibiliSkin(p: Props) {
 function VerticalVideo({ p, item }: { p: Props; item: Item }) {
   const [liked, setLiked] = useSkinState<boolean>(p, `liked-${item.id}`, false),
     [saved, setSaved] = useSkinState<boolean>(p, `saved-${item.id}`, false);
-  const externalUrl = /^https:\/\/v\.douyin\.com\//.test(meta(item, "url"))
-    ? meta(item, "url")
+  const embedId = /^\d{10,25}$/.test(meta(item, "embed"))
+    ? meta(item, "embed")
     : "";
+  const [playing, setPlaying] = useState(false);
   return (
     <article className="vertical-video">
-      <Media item={item} />
-      {externalUrl && (
-        <a
+      {embedId && playing ? (
+        <iframe
+          className="vertical-embed"
+          src={`https://open.douyin.com/player/video?vid=${embedId}&autoplay=1`}
+          title={item.title}
+          allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
+      ) : (
+        <Media item={item} />
+      )}
+      {embedId && !playing && (
+        <button
+          type="button"
           className="vertical-external-play"
-          href={externalUrl}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={`${t("抖音에서 원본 보기", "去抖音看原视频")} ${item.title}`}
+          onClick={() => setPlaying(true)}
+          aria-label={`${t("재생", "播放")} ${item.title}`}
         >
           <span className="vertical-play-circle">
             <Play size={30} fill="white" />
           </span>
-          <span>{t("눌러서 抖音에서 보기", "点开去抖音看原视频")}</span>
-        </a>
+        </button>
       )}
       <div className="vertical-actions">
         <button
