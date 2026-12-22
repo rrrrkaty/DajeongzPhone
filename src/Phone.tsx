@@ -869,12 +869,24 @@ function AppSearch({
     </>
   );
 }
-function Media({ item }: { item: Item }) {
+function Media({ item, player = false }: { item: Item; player?: boolean }) {
   const src = safeMedia(item.media);
-  return src ? (
+  const localVideo = /^videos\/[\w-]+\.mp4$/.test(String(item.meta?.video ?? ""))
+    ? String(item.meta?.video)
+    : "";
+  return player && localVideo ? (
+    <video
+      controls
+      autoPlay
+      playsInline
+      preload="auto"
+      poster={src || undefined}
+      src={localVideo}
+    />
+  ) : src ? (
     item.kind === "audio" ? (
       <audio controls src={src} />
-    ) : item.kind === "video" ? (
+    ) : item.kind === "video" && !localVideo ? (
       <video controls playsInline src={src} />
     ) : (
       <img loading="lazy" src={src} alt={item.title} />
@@ -993,7 +1005,7 @@ function AppContent({
           </small>
           <h2>{detail.title}</h2>
           {(detail.media || ["media", "social"].includes(app.engine)) && (
-            <Media item={detail} />
+            <Media item={detail} player />
           )}
           <RichText value={detail.richText} fallback={detail.body} />
           <dl className="item-metadata">

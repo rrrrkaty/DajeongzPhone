@@ -79,5 +79,26 @@
   ],
   "bytes": 2174334,
   "sha256": "1f154c694c684ea1f998ea35b48d40c51c311af3a8bee0c43cb0a1c2449ef981"
+ },
+ "yt-fancam.mp4": {
+  "parts": [
+   "yt-fancam.mp4.b64.00",
+   "yt-fancam.mp4.b64.01",
+   "yt-fancam.mp4.b64.02",
+   "yt-fancam.mp4.b64.03",
+   "yt-fancam.mp4.b64.04",
+   "yt-fancam.mp4.b64.05"
+  ],
+  "bytes": 4357754,
+  "sha256": "e507834bb6acfb4a40b4344da92370405eb4059318be259fa92fee16bddf0a5f"
+ },
+ "yt-ian-vlog.mp4": {
+  "parts": [
+   "yt-ian-vlog.mp4.b64.00",
+   "yt-ian-vlog.mp4.b64.01",
+   "yt-ian-vlog.mp4.b64.02"
+  ],
+  "bytes": 1521715,
+  "sha256": "20cde8ad44a5a0110aad4d0ba840003273b4033f98ef6e745eba589b1c92ef1c"
  }
 }
