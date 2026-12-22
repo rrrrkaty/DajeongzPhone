@@ -168,7 +168,17 @@ export function MymyKakao(p: SkinProps) {
                       if (m.meta.local !== "true") read(p, m);
                     }}
                   >
-                    {m.media ? (
+                    {m.kind === "audio" && m.media ? (
+                      <span className="kzvoice">
+                        <audio
+                          controls
+                          preload="none"
+                          src={m.media}
+                          onClick={(e) => e.stopPropagation()}
+                        />
+                        <small>{m.meta.translation || m.body}</small>
+                      </span>
+                    ) : m.media ? (
                       <Media item={m} />
                     ) : translated.includes(m.id) && m.meta.translation ? (
                       m.meta.translation
@@ -269,7 +279,7 @@ export function MymyKakao(p: SkinProps) {
                   key={t}
                   className={
                     "kzkpl " +
-                    (t === tab || (t === "为你推荐" && tab === "推荐")
+                    (t === tab || (t === "추천" && tab === "推荐")
                       ? "on"
                       : "")
                   }
@@ -306,7 +316,7 @@ export function MymyKakao(p: SkinProps) {
                     <Avatar name={last.sender || g.title} src={last.avatar} />
                     <span className="kzkn">
                       <b>{g.title}</b>
-                      <small>{tab === "好友" ? last.sender : last.body}</small>
+                      <small>{tab === "好友" ? last.sender : last.kind === "audio" ? "음성메시지" : last.body}</small>
                     </span>
                     <span className="kzkmt">
                       {last.time.slice(-5)}
@@ -449,7 +459,7 @@ export function MymyInstagram(p: SkinProps) {
           <Bookmark fill={saved.includes(i.id) ? "currentColor" : "none"} />
         </button>
       </div>
-      <p className="lk2">{i.likes + (liked.includes(i.id) ? 1 : 0)} 次赞</p>
+      <p className="lk2">좋아요 {i.likes + (liked.includes(i.id) ? 1 : 0)}개</p>
       <button
         className="igc"
         onClick={() => {
@@ -459,7 +469,7 @@ export function MymyInstagram(p: SkinProps) {
         <b>{i.sender}</b> {i.body}
       </button>
       <button className="cmall" onClick={() => setSheet(i)}>
-        查看评论{" "}
+        댓글 보기{" "}
         {i.comments.length +
           replies.filter((r) => r.startsWith(i.id + "\t")).length}
       </button>
@@ -510,10 +520,10 @@ export function MymyInstagram(p: SkinProps) {
           {!selected && tab === "个人主页" && (
             <>
               <div className="pf">
-                <Avatar name={p.owner || "机主"} />
+                <Avatar name={p.owner || "机主"} src={posts.find((i) => i.sender === p.owner)?.avatar} />
                 <div className="ps">
                   <div>
-                    <b>{posts.length}</b>
+                    <b>{posts.filter((i) => i.sender === p.owner).length}</b>
                     <small>帖子</small>
                   </div>
                   <div>
@@ -533,11 +543,13 @@ export function MymyInstagram(p: SkinProps) {
                 </div>
               </div>
               <div className="pg2">
-                {posts.map((i) => (
+                {posts
+                  .filter((i) => i.sender === p.owner)
+                  .map((i) => (
                   <button key={i.id} onClick={() => openPost(i)}>
                     <Media item={i} />
-                  </button>
-                ))}
+                    </button>
+                  ))}
               </div>
             </>
           )}
@@ -677,7 +689,13 @@ export function MymyX(p: SkinProps) {
     [likes, setLikes] = useSkinState<string[]>(p, "mymyXLikes", []),
     [reposts, setReposts] = useSkinState<string[]>(p, "mymyXReposts", []),
     [marks, setMarks] = useSkinState<string[]>(p, "mymyXMarks", []),
-    [query, setQuery] = useState("");
+    [mine, setMine] = useSkinState<string[]>(p, "mymyXMine", []),
+    [history, setHistory] = useSkinState<string[]>(p, "mymyXHistory", []),
+    [query, setQuery] = useState(""),
+    [menuFor, setMenuFor] = useState(""),
+    [quoteFor, setQuoteFor] = useState<Item | null>(null),
+    [draft, setDraft] = useState(""),
+    [composing, setComposing] = useState(false);
   const isLiked = (id: string) =>
     typeof p.ui?.["liked-" + id] === "boolean"
       ? Boolean(p.ui["liked-" + id])
@@ -688,6 +706,64 @@ export function MymyX(p: SkinProps) {
       : marks.includes(id);
   const toggle = (id: string, v: string[], set: (x: string[]) => void) =>
     set(v.includes(id) ? v.filter((x) => x !== id) : [...v, id]);
+  const section = (i: Item) => i.meta.section || "feed";
+  const myPosts: Item[] = mine.flatMap((raw, n) => {
+    try {
+      const e: unknown = JSON.parse(raw);
+      if (!Array.isArray(e) || e.length !== 3) return [];
+      return [
+        makeItem({
+          id: "local-x-" + n,
+          title: "내 게시물",
+          body: String(e[0]),
+          sender: p.owner || "IAN",
+          time: String(e[2]),
+          meta: {
+            handle: "ian_official",
+            quote: String(e[1]),
+            local: "true",
+          },
+        }),
+      ];
+    } catch {
+      return [];
+    }
+  });
+  const feed = [...myPosts, ...p.items.filter((i) => section(i) === "feed")];
+  const shown =
+    tab === "通知"
+      ? p.items.filter((i) => section(i) === "notification")
+      : tab === "私信"
+        ? p.items.filter((i) => section(i) === "dm")
+        : tab === "搜索"
+          ? feed.filter((i) =>
+              (i.title + i.body + i.sender + (i.meta.handle || "") + i.comments.join(" "))
+                .toLowerCase()
+                .includes(query.trim().toLowerCase()),
+            )
+          : feed;
+  const trends = [
+    ...new Set(
+      p.items
+        .filter((i) => section(i) === "trend")
+        .map((i) => i.body),
+    ),
+  ];
+  const postMine = () => {
+    if (!draft.trim()) return;
+    setMine([
+      JSON.stringify([
+        draft.trim(),
+        quoteFor ? quoteFor.sender + ": " + quoteFor.body : "",
+        p.virtualTime || "23:18",
+      ]),
+      ...mine,
+    ]);
+    setDraft("");
+    setQuoteFor(null);
+    setComposing(false);
+    setTab("推荐");
+  };
   return (
     <div
       className={"mymy-ui mymy-x " + (dark ? "x-reference-dark" : "")}
@@ -704,116 +780,182 @@ export function MymyX(p: SkinProps) {
           </button>
         </header>
         <div className="kzxtb">
-          {["为你推荐", "正在关注", "添加 +", "时间"].map((t) => (
+          {["추천", "팔로잉"].map((t) => (
             <button
-              className={t === tab ? "on" : ""}
+              className={t === tab || (t === "추천" && tab === "推荐") ? "on" : ""}
               key={t}
-              onClick={() => setTab(t)}
+              onClick={() => setTab(t === "추천" ? "推荐" : t)}
             >
               {t}
             </button>
           ))}
+          <button aria-label="发帖" onClick={() => setComposing(!composing)}>
+            +
+          </button>
         </div>
+        {(composing || quoteFor) && (
+          <div className="x-compose">
+            {quoteFor && (
+              <small>
+                인용: {quoteFor.sender} · {quoteFor.body}
+              </small>
+            )}
+            <textarea
+              aria-label="写帖子"
+              value={draft}
+              maxLength={280}
+              placeholder="무슨 일이 일어나고 있나요?"
+              onChange={(e) => setDraft(e.target.value)}
+            />
+            <button onClick={postMine} disabled={!draft.trim()}>
+              게시하기
+            </button>
+          </div>
+        )}
         {tab === "搜索" && (
-          <input
-            className="mymy-search"
-            aria-label="搜索X"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="搜索"
-          />
+          <>
+            <input
+              className="mymy-search"
+              aria-label="搜索X"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && query.trim())
+                  setHistory([
+                    query.trim(),
+                    ...history.filter((h) => h !== query.trim()),
+                  ].slice(0, 8));
+              }}
+              placeholder="검색"
+            />
+            {!query && (
+              <div className="x-trends">
+                <b>실시간 트렌드</b>
+                {trends.map((t) => (
+                  <button key={t} onClick={() => setQuery(t)}>
+                    {t}
+                  </button>
+                ))}
+                {history.length > 0 && <b>최근 검색</b>}
+                {history.map((h) => (
+                  <button key={h} onClick={() => setQuery(h)}>
+                    {h}
+                  </button>
+                ))}
+              </div>
+            )}
+          </>
         )}
         <div className="kzxfd">
-          {p.items
-            .filter((i) => (i.title + i.body).includes(query))
-            .map((i) => (
-              <article className="kzxt" key={i.id}>
-                <Avatar name={i.sender} src={i.avatar} />
-                <div className="kzxb">
-                  <div className="kzxn">
-                    <b>{i.sender}</b>
-                    <small>
-                      @{i.meta.handle || "user"} · {i.time.slice(-5)}
-                    </small>
-                    <em>
-                      <MoreHorizontal size={18} />
-                    </em>
-                  </div>
+          {shown.map((i) => (
+            <article className="kzxt" key={i.id}>
+              <Avatar name={i.sender} src={i.avatar} />
+              <div className="kzxb">
+                <div className="kzxn">
+                  <b>{i.sender}</b>
+                  <small>
+                    @{i.meta.handle || "user"} · {i.time.slice(-5)}
+                  </small>
+                  <em>
+                    <MoreHorizontal size={18} />
+                  </em>
+                </div>
+                <button
+                  className="kzxx"
+                  onClick={() => {
+                    if (i.meta.local !== "true") read(p, i);
+                    p.onItem(i);
+                  }}
+                >
+                  {i.body}
+                </button>
+                {i.meta.quote && (
+                  <div className="x-quote-card">{i.meta.quote}</div>
+                )}
+                {i.media && (
                   <button
-                    className="kzxx"
+                    className="kzxv"
+                    aria-label="打开媒体"
+                    onClick={() => p.onItem(i)}
+                  >
+                    <Media item={i} />
+                  </button>
+                )}
+                <div className="kzxac">
+                  <button aria-label={"评论" + i.title} onClick={() => p.onItem(i)}>
+                    <MessageCircle />
+                    {i.comments.length}
+                  </button>
+                  <button
+                    aria-label={"转发" + i.title}
+                    aria-pressed={reposts.includes(i.id)}
+                    onClick={() => setMenuFor(menuFor === i.id ? "" : i.id)}
+                  >
+                    <Repeat2 />
+                    {Number(i.meta.reposts || 0) + (reposts.includes(i.id) ? 1 : 0)}
+                  </button>
+                  <button
+                    aria-label={"点赞" + i.title}
+                    aria-pressed={isLiked(i.id)}
                     onClick={() => {
-                      read(p, i);
-                      p.onItem(i);
+                      toggle(i.id, likes, setLikes);
+                      p.onUi?.("liked-" + i.id, !isLiked(i.id));
                     }}
                   >
-                    {i.body}
+                    <Heart fill={isLiked(i.id) ? "#f91880" : "none"} />
+                    {i.likes + (isLiked(i.id) ? 1 : 0)}
                   </button>
-                  {i.media && (
+                  <span>
+                    <BarChart2 />
+                    {i.meta.views || "—"}
+                  </span>
+                  <button
+                    aria-label={"收藏" + i.title}
+                    aria-pressed={isSaved(i.id)}
+                    onClick={() => {
+                      toggle(i.id, marks, setMarks);
+                      p.onUi?.("saved-" + i.id, !isSaved(i.id));
+                    }}
+                  >
+                    <Bookmark />
+                  </button>
+                  <button aria-label="分享" onClick={() => p.onItem(i)}>
+                    <Share />
+                  </button>
+                </div>
+                {menuFor === i.id && (
+                  <div className="x-repost-menu">
                     <button
-                      className="kzxv"
-                      aria-label="打开媒体"
-                      onClick={() => p.onItem(i)}
-                    >
-                      <Media item={i} />
-                    </button>
-                  )}
-                  <div className="kzxac">
-                    <button
-                      aria-label={"评论" + i.title}
-                      onClick={() => p.onItem(i)}
-                    >
-                      <MessageCircle />
-                      {i.comments.length}
-                    </button>
-                    <button
-                      aria-label={"转发" + i.title}
-                      aria-pressed={reposts.includes(i.id)}
-                      onClick={() => toggle(i.id, reposts, setReposts)}
-                    >
-                      <Repeat2 />
-                      {reposts.includes(i.id) ? 1 : 0}
-                    </button>
-                    <button
-                      aria-label={"点赞" + i.title}
-                      aria-pressed={isLiked(i.id)}
                       onClick={() => {
-                        toggle(i.id, likes, setLikes);
-                        p.onUi?.("liked-" + i.id, !isLiked(i.id));
+                        toggle(i.id, reposts, setReposts);
+                        setMenuFor("");
                       }}
                     >
-                      <Heart fill={isLiked(i.id) ? "#f91880" : "none"} />
-                      {i.likes + (isLiked(i.id) ? 1 : 0)}
+                      리포스트
                     </button>
-                    <span>
-                      <BarChart2 />
-                      {i.meta.views || "—"}
-                    </span>
                     <button
-                      aria-label={"收藏" + i.title}
-                      aria-pressed={isSaved(i.id)}
                       onClick={() => {
-                        toggle(i.id, marks, setMarks);
-                        p.onUi?.("saved-" + i.id, !isSaved(i.id));
+                        setQuoteFor(i);
+                        setMenuFor("");
                       }}
                     >
-                      <Bookmark />
-                    </button>
-                    <button aria-label="分享" onClick={() => p.onItem(i)}>
-                      <Share />
+                      인용하기
                     </button>
                   </div>
-                </div>
-              </article>
-            ))}
-          {!p.items.length && <Blank />}
+                )}
+              </div>
+            </article>
+          ))}
+          {!shown.length && <Blank />}
         </div>
         <nav className="kzxnav">
           {[Home, Search, Bell, MessageCircle].map((Icon, n) => (
             <button
               key={n}
               aria-label={["时间线", "搜索", "通知", "私信"][n]}
-              onClick={() => n < 2 && setTab(n ? "搜索" : "推荐")}
-              disabled={n > 1}
+              onClick={() =>
+                setTab(["推荐", "搜索", "通知", "私信"][n])
+              }
             >
               <Icon />
             </button>

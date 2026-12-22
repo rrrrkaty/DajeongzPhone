@@ -101,6 +101,35 @@ export function AppIcon({
   );
 }
 type PhoneProps = Omit<Parameters<typeof PhoneRuntime>[0], "deviceLayout">;
+
+function CallLines({ lines }: { lines: Item[] }) {
+  const [at, setAt] = useState(0);
+  const ref = useRef<HTMLAudioElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (el && lines[at]) {
+      el.src = safeMedia(lines[at].media);
+      el.play().catch(() => {});
+    }
+  }, [at, lines]);
+  if (!lines.length) return <p>가상의 전화입니다.</p>;
+  return (
+    <>
+      <div className="call-lines">
+        {lines.slice(0, at + 1).map((l, n) => (
+          <p key={l.id} className={n === at ? "on" : ""}>
+            {l.body}
+          </p>
+        ))}
+      </div>
+      <audio
+        ref={ref}
+        controls
+        onEnded={() => setAt((n) => Math.min(n + 1, lines.length - 1))}
+      />
+    </>
+  );
+}
 export function Phone(props: PhoneProps) {
   const deviceLayout = useDeviceLayout(props.work, props.creator);
   return (
@@ -619,16 +648,14 @@ function PhoneRuntime({
               </div>
               <h2>{s.incomingCall.caller}</h2>
               {s.incomingCall.status === "answered" &&
-                (() => {
-                  const record = work.data.phone?.find(
-                    (i) => i.id === s.incomingCall?.target,
-                  );
-                  return record?.kind === "audio" && safeMedia(record.media) ? (
-                    <audio controls src={safeMedia(record.media)} />
-                  ) : (
-                    <p>가상의 전화입니다.</p>
-                  );
-                })()}
+                <CallLines
+                  lines={(work.data.phone ?? []).filter(
+                    (i) =>
+                      i.kind === "audio" &&
+                      (i.id === s.incomingCall?.target ||
+                        i.meta.callGroup === s.incomingCall?.target),
+                  )}
+                />}
               <div className="incoming-actions">
                 <button
                   className="decline-call"
