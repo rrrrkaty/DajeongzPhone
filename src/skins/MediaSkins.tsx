@@ -1,4 +1,5 @@
 import { AudioPlayer, useTrack } from "../audio";
+import { t } from "../lang";
 import { useSkinState } from "../skinState";
 import {
   Bookmark,
@@ -361,15 +362,32 @@ export function BilibiliSkin(p: Props) {
 function VerticalVideo({ p, item }: { p: Props; item: Item }) {
   const [liked, setLiked] = useSkinState<boolean>(p, `liked-${item.id}`, false),
     [saved, setSaved] = useSkinState<boolean>(p, `saved-${item.id}`, false);
+  const externalUrl = /^https:\/\/v\.douyin\.com\//.test(meta(item, "url"))
+    ? meta(item, "url")
+    : "";
   return (
     <article className="vertical-video">
       <Media item={item} />
+      {externalUrl && (
+        <a
+          className="vertical-external-play"
+          href={externalUrl}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`${t("抖音에서 원본 보기", "去抖音看原视频")} ${item.title}`}
+        >
+          <span className="vertical-play-circle">
+            <Play size={30} fill="white" />
+          </span>
+          <span>{t("눌러서 抖音에서 보기", "点开去抖音看原视频")}</span>
+        </a>
+      )}
       <div className="vertical-actions">
         <button
           aria-label={`作者${item.sender}`}
           onClick={() => p.onItem(item)}
         >
-          <Avatar name={item.sender} />
+          <Avatar name={item.sender} src={item.avatar} />
         </button>
         <button
           aria-label={`喜欢${item.title}`}

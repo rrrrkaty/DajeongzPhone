@@ -112,7 +112,9 @@ export function Media({
 }) {
   const src = safeMedia(item.media);
   return src ? (
-    item.kind === "audio" ? (
+    src.startsWith("data:image/") ? (
+      <img className={className} loading="lazy" alt={item.title} src={src} />
+    ) : item.kind === "audio" ? (
       <audio className={className} controls src={src} />
     ) : item.kind === "video" ? (
       <video
