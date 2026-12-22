@@ -365,15 +365,21 @@ export function MymyInstagram(p: SkinProps) {
     [liked, setLiked] = useSkinState<string[]>(p, "mymyLiked", []),
     [saved, setSaved] = useSkinState<string[]>(p, "mymySaved", []),
     [replies, setReplies] = useSkinState<string[]>(p, "mymyReplies", []),
-    [seen, setSeen] = useSkinState<string[]>(p, "mymySeen", []);
+    [seen, setSeen] = useSkinState<string[]>(p, "mymySeen", []),
+    [dmSeen, setDmSeen] = useSkinState<string[]>(p, "mymyDmSeen", []);
   const [sheet, setSheet] = useState<Item | null>(null),
     [selected, setSelected] = useState<Item | null>(null),
     [story, setStory] = useState(0),
     [draft, setDraft] = useState(""),
     [pop, setPop] = useState("");
   const posts = p.items.filter(
-      (i) => i.folder !== "私信" && i.meta.story !== "true",
+      (i) =>
+        i.folder !== "私信" && i.folder !== "comments" && i.meta.story !== "true",
     ),
+    extraComments = (target: string) =>
+      p.items
+        .filter((i) => i.folder === "comments" && i.meta.target === target)
+        .map((i) => i.body),
     stories = p.items.filter((i) => i.meta.story === "true"),
     dms = p.items.filter((i) => i.folder === "私信"),
     active = stories[story - 1];
@@ -474,6 +480,7 @@ export function MymyInstagram(p: SkinProps) {
       <button className="cmall" onClick={() => setSheet(i)}>
         댓글 보기{" "}
         {i.comments.length +
+          extraComments(i.id).length +
           replies.filter((r) => r.startsWith(i.id + "\t")).length}
       </button>
       <p className="igt">{i.time}</p>
@@ -559,12 +566,22 @@ export function MymyInstagram(p: SkinProps) {
           {!selected && tab === "私信" && (
             <>
               {dms.map((i) => (
-                <button className="kzkr" key={i.id} onClick={() => openPost(i)}>
+                <button
+                  className="kzkr"
+                  key={i.id}
+                  onClick={() => {
+                    setDmSeen([...new Set([...dmSeen, i.id])]);
+                    openPost(i);
+                  }}
+                >
                   <Avatar name={i.sender} src={i.avatar} />
                   <span className="kzkn">
                     <b>{i.title}</b>
                     <small>{i.body}</small>
                   </span>
+                  {i.meta.unread && !dmSeen.includes(i.id) && (
+                    <i className="kzkbd">{i.meta.unread}</i>
+                  )}
                 </button>
               ))}
               {!dms.length && <Blank />}
@@ -621,6 +638,7 @@ export function MymyInstagram(p: SkinProps) {
             <div className="mymy-comments">
               {[
                 ...sheet.comments,
+                ...extraComments(sheet.id),
                 ...replies
                   .filter((r) => r.startsWith(sheet.id + "\t"))
                   .map((r) => r.split("\t").slice(1).join("\t")),
