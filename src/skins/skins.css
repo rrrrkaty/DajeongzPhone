@@ -4186,3 +4186,18 @@ button.vertical-external-play {
   justify-content: center;
   cursor: pointer;
 }
+
+.catalog-chat .sms-unread {
+  flex: none;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #ff3b30;
+  color: #fff;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}

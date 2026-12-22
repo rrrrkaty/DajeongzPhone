@@ -913,7 +913,17 @@ export function MymyX(p: SkinProps) {
                     onClick={() => setMenuFor(menuFor === i.id ? "" : i.id)}
                   >
                     <Repeat2 />
-                    {Number(i.meta.reposts || 0) + (reposts.includes(i.id) ? 1 : 0)}
+                    {(() => {
+                      const raw = String(i.meta.reposts || "0");
+                      const n = parseFloat(raw.replace(/,/g, ""));
+                      const base = Number.isNaN(n)
+                        ? 0
+                        : n * (raw.endsWith("M") ? 1e6 : raw.endsWith("K") ? 1e3 : 1);
+                      const total = base + (reposts.includes(i.id) ? 1 : 0);
+                      return total >= 1000
+                        ? `${(total / 1000).toFixed(total >= 10000 ? 0 : 1)}K`
+                        : total;
+                    })()}
                   </button>
                   <button
                     aria-label={"点赞" + i.title}

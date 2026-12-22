@@ -13,6 +13,7 @@ import {
   Users,
 } from "lucide-react";
 import { useState } from "react";
+import { useSkinState } from "../skinState";
 import type { Item } from "../schema";
 import {
   Add,
@@ -75,21 +76,30 @@ function ChatRows({
   p,
   items,
   round = true,
+  seenThreads = [],
+  onSeen,
 }: {
   p: Props;
   items: Item[];
   round?: boolean;
+  seenThreads?: string[];
+  onSeen?: (name: string) => void;
 }) {
   const names = [...new Set(items.map((i) => i.title))];
   return (
     <>
       {names.map((name) => {
-        const last = items.filter((i) => i.title === name).at(-1)!;
+        const threadItems = items.filter((i) => i.title === name);
+        const last = threadItems.at(-1)!;
+        const unreadCount = seenThreads.includes(name)
+          ? 0
+          : threadItems.filter((i) => i.meta.unread && !i.read).length;
         return (
           <button
             className="catalog-chat"
             key={name}
             onClick={() => {
+              onSeen?.(name);
               p.onThread(name);
               p.onRead(name);
             }}
@@ -100,6 +110,7 @@ function ChatRows({
               <p>{last.body}</p>
             </span>
             <time>{last.time.slice(-5)}</time>
+            {unreadCount > 0 && <i className="sms-unread">{unreadCount}</i>}
           </button>
         );
       })}
@@ -110,6 +121,11 @@ function ChatRows({
 export function MessagesSkin(p: Props) {
   const { q, setQ, items } = useContent(p, "信息");
   const [unread, setUnread] = useState(false);
+  const [seenThreads, setSeenThreads] = useSkinState<string[]>(
+    p,
+    "smsSeenThreads",
+    [],
+  );
   return (
     <div className="catalog-skin native-messages">
       <Header
@@ -138,6 +154,10 @@ export function MessagesSkin(p: Props) {
           <ChatRows
             p={p}
             items={unread ? items.filter((i) => !i.read) : items}
+            seenThreads={seenThreads}
+            onSeen={(name) =>
+              setSeenThreads([...new Set([...seenThreads, name])])
+            }
           />
         </div>
       )}
